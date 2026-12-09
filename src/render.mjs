@@ -42,12 +42,6 @@ export function crumbs(items) {
   ).join('')}</nav>`;
 }
 
-export function pager(prev, next) {
-  const p = prev ? `<a class="prev" href="${prev.href}"><span>上一页</span><b>${prev.label}</b></a>` : '';
-  const n = next ? `<a class="next" href="${next.href}"><span>下一页</span><b>${next.label}</b></a>` : '';
-  return `<div class="pager">${p}${n}</div>`;
-}
-
 export function foot() {
   return `<footer class="foot"><div class="wrap">
   <h3>庐山 · 元旦 3 天</h3>

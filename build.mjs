@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { DAYS, SPOTS, TRIP, CHECKLIST } from './src/data.mjs';
-import { page, masthead, dayCard, timeline, spotRow, pager, crumbs, checklist, topbar, foot } from './src/render.mjs';
+import { page, masthead, dayCard, timeline, spotRow, crumbs, checklist } from './src/render.mjs';
 
 const written = [];
 function write(file, html) {
@@ -32,14 +32,7 @@ write('index.html', page({
 }));
 
 /* ---------------- 三天 ---------------- */
-function dayPage(d, idx) {
-  const prev = idx === 0
-    ? { href: 'index.html', label: '行程总览' }
-    : { href: DAYS[idx - 1].file, label: '第 ' + DAYS[idx - 1].n + ' 天' };
-  const next = idx === DAYS.length - 1
-    ? { href: 'index.html', label: '回总览' }
-    : { href: DAYS[idx + 1].file, label: '第 ' + DAYS[idx + 1].n + ' 天 · ' + DAYS[idx + 1].theme.split(' · ')[0] };
-
+function dayPage(d) {
   const body = `<div class="wrap">
   <div class="page-head">
     <span class="eyebrow">第 ${d.n} 天 · ${d.date} ${d.week}</span>
@@ -53,7 +46,6 @@ function dayPage(d, idx) {
 
   <p class="note" style="margin-top:18px">${d.note}</p>
 
-  ${pager(prev, next)}
 </div>`;
 
   write(d.file, page({
@@ -123,7 +115,6 @@ SPOTS.forEach((s, i) => {
     ${s.alt.map(a => `<div class="alt-row"><b>${a.name}</b><span class="tag">替代</span><p>${a.text}</p></div>`).join('')}
   </div>
 
-  ${pager({ href: day.file, label: `回第 ${s.day} 天` }, { href: 'spots.html', label: '景点索引' })}
 </div>`;
 
   write(`spot-${s.slug}.html`, page({
@@ -182,7 +173,6 @@ const transportBody = `<div class="wrap">
   <div class="sub-h">57 路</div>
   <p class="small muted">九江火车站外广场 → 庐山交通索道下站，06:40–17:20，40 分钟一班，3 元，约 1 小时。07:24 到站赶不上 07:20 那班，下一班 08:00。</p>
 
-  ${pager({ href: 'index.html', label: '行程总览' }, { href: 'backup.html', label: '应急方案' })}
 </div>`;
 
 write('transport.html', page({
@@ -238,7 +228,6 @@ const backupBody = `<div class="wrap">
 
   <p class="note" style="margin-top:18px">冬季装备：冰爪（山下 20–30 元/副）、高帮防滑鞋、三层穿法、暖宝宝、墨镜。结冰路面用「企鹅步」，避开屋檐冰凌。</p>
 
-  ${pager({ href: 'transport.html', label: '交通' }, { href: 'info.html', label: '实用信息' })}
 </div>`;
 
 write('backup.html', page({
@@ -305,7 +294,6 @@ const infoBody = `<div class="wrap">
   <p class="small muted">景区咨询 <a href="tel:4009006162" style="color:var(--jade);text-decoration:underline">400-900-6162</a>。票价、索道与封山状态以当天公告为准。</p>
   <p class="small muted" style="margin-top:6px">来源：庐山市人民政府《庐山 A 级旅游景区简介》、庐山风景区线上实名预约通告、九江市文旅局《庐山追雪行动指南》、庐山交通索道检修公告；车次参考 12306。</p>
 
-  ${pager({ href: 'backup.html', label: '应急方案' }, { href: 'index.html', label: '回行程总览' })}
 </div>`;
 
 write('info.html', page({
@@ -325,7 +313,6 @@ const notFound = `<div class="wrap">
     <h1 class="page-title">这页不在行程里</h1>
     <p class="page-lead">链接可能改过了。回总览重新选一天。</p>
   </div>
-  ${pager({ href: 'index.html', label: '回行程总览' }, { href: 'spots.html', label: '景点索引' })}
 </div>`;
 write('404.html', page({
   title: '页面不存在｜庐山元旦 3 天',
@@ -340,7 +327,7 @@ write('404.html', page({
 /* ---------------- Service Worker ---------------- */
 const CORE = ['./', ...written.map(f => './' + f), './assets/app.css', './assets/app.js', './apple-touch-icon.png'];
 const sw = `/* 庐山 · 元旦 3 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v9';
+const CACHE = 'lushan-v10';
 const CORE = ${JSON.stringify(CORE, null, 2)};
 
 self.addEventListener('install', (e) => {
