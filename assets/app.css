@@ -125,13 +125,6 @@ ul,ol{padding:0;list-style:none}
 .status-card .go{margin-left:auto;font-size:11.5px;color:#f0d3b4;white-space:nowrap;display:flex;align-items:center;gap:4px}
 .status-card .go::after{content:"→"}
 
-/* ---------- 首页入口 ---------- */
-.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.entry{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;box-shadow:var(--shadow)}
-.entry b{display:block;font-size:14px;font-weight:600}
-.entry span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
-.entry .arw{float:right;color:var(--faint);font-size:14px;margin-top:-2px}
-
 /* ---------- 天数卡 ---------- */
 .day-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow);margin-bottom:9px}
 .day-card .dh{display:flex;align-items:center;gap:8px}
@@ -264,7 +257,7 @@ ul,ol{padding:0;list-style:none}
 @media (max-width:359px){
   .mast-facts b{font-size:12px}
   .mast-facts span{font-size:9px}
-  .info-grid,.grid2,.entry-grid{grid-template-columns:1fr}
+  .info-grid,.grid2{grid-template-columns:1fr}
   .budget .lines{grid-template-columns:1fr}
 }
 

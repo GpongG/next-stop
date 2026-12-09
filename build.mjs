@@ -20,14 +20,6 @@ const homeBody = `${masthead()}
   <div class="sec-head"><h2>三天怎么走</h2><a href="spots.html">景点索引</a></div>
   ${DAYS.map(dayCard).join('\n  ')}
 
-  <div class="sec-head"><h2>要查什么</h2></div>
-  <div class="entry-grid">
-    <a class="entry" href="transport.html"><span class="arw">›</span><b>交通</b><span>去程 / 返程 / 索道 / 57 路</span></a>
-    <a class="entry" href="backup.html"><span class="arw">›</span><b>应急</b><span>索道停运 / 景点封闭</span></a>
-    <a class="entry" href="spots.html"><span class="arw">›</span><b>景点</b><span>这趟会去的 8 个点</span></a>
-    <a class="entry" href="info.html"><span class="arw">›</span><b>实用</b><span>装备 / 预算 / 订票</span></a>
-  </div>
-
   <div class="sec-head"><h2>出门前四件事</h2></div>
   <ul class="gl-list">
     <li>12306：去程已定；返程买可改签的</li>
@@ -354,7 +346,7 @@ write('404.html', page({
 /* ---------------- Service Worker ---------------- */
 const CORE = ['./', ...written.map(f => './' + f), './assets/app.css', './assets/app.js', './apple-touch-icon.png'];
 const sw = `/* 庐山 · 元旦 3 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v7';
+const CACHE = 'lushan-v8';
 const CORE = ${JSON.stringify(CORE, null, 2)};
 
 self.addEventListener('install', (e) => {
