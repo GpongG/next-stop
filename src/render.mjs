@@ -140,7 +140,7 @@ export function masthead() {
     <path d="M0 334 C55 316 105 332 160 322 C220 310 270 328 330 318 C385 308 440 324 500 314 L500 380 L0 380Z" fill="url(#r3)"/>
   </svg></div>
   <div class="mast-inner">
-    <div class="mast-top"><span>NEXT STOP</span><a href="backup.html">出发前状态 →</a></div>
+    <div class="mast-top"><span>NEXT STOP</span></div>
     <p class="mast-kicker">深圳出发 · 元旦 3 天</p>
     <h1>庐山</h1>
     <p class="mast-dates">${TRIP.dates} · 山上住 2 晚</p>

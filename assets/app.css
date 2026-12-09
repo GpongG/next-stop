@@ -113,18 +113,6 @@ ul,ol{padding:0;list-style:none}
 .mast-facts b{display:block;font:600 13px/1.2 var(--sans);color:#f4efe2;font-variant-numeric:tabular-nums}
 .mast-facts span{display:block;font-size:9.5px;color:#9fb0a4;margin-top:3px;letter-spacing:.03em;white-space:nowrap}
 
-/* ---------- 状态卡 ---------- */
-.status-card{
-  display:flex;align-items:center;gap:12px;margin-top:-18px;position:relative;z-index:3;
-  background:var(--ink);color:#f4efe2;border-radius:16px;padding:14px 15px;
-  box-shadow:0 16px 30px -18px rgba(8,20,16,.8);
-}
-.status-card .dot{width:9px;height:9px;border-radius:50%;background:#e0a26f;box-shadow:0 0 0 4px rgba(224,162,111,.18);flex:0 0 auto}
-.status-card b{display:block;font-size:13.5px;font-weight:600}
-.status-card p{font-size:11px;color:#a9bcaf;margin-top:2px;line-height:1.5}
-.status-card .go{margin-left:auto;font-size:11.5px;color:#f0d3b4;white-space:nowrap;display:flex;align-items:center;gap:4px}
-.status-card .go::after{content:"→"}
-
 /* ---------- 天数卡 ---------- */
 .day-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow);margin-bottom:9px}
 .day-card .dh{display:flex;align-items:center;gap:8px}
@@ -263,7 +251,6 @@ ul,ol{padding:0;list-style:none}
 
 /* ---------- 补充：首页顶行 / 面包屑 ---------- */
 .mast-top{display:flex;justify-content:space-between;align-items:center;font:600 10px/1 var(--sans);letter-spacing:.34em;color:rgba(240,232,214,.55)}
-.mast-top a{letter-spacing:.06em;color:#e8c9a6;border:1px solid rgba(232,201,166,.3);padding:6px 10px;border-radius:999px;font-weight:500;font-size:10px}
 .crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px;color:var(--faint);padding:16px 0 0}
 .crumbs a{color:var(--muted)}
 .crumbs b{color:var(--ink-2);font-weight:500}

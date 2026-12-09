@@ -11,12 +11,6 @@ function write(file, html) {
 /* ---------------- 首页 ---------------- */
 const homeBody = `${masthead()}
 <div class="wrap">
-  <a class="status-card" href="backup.html">
-    <span class="dot" aria-hidden="true"></span>
-    <div><b>出发前查三件事</b><p>索道 · 五老峰 · 三叠泉</p></div>
-    <span class="go">详情</span>
-  </a>
-
   <div class="sec-head"><h2>三天怎么走</h2><a href="spots.html">景点索引</a></div>
   ${DAYS.map(dayCard).join('\n  ')}
 
@@ -346,7 +340,7 @@ write('404.html', page({
 /* ---------------- Service Worker ---------------- */
 const CORE = ['./', ...written.map(f => './' + f), './assets/app.css', './assets/app.js', './apple-touch-icon.png'];
 const sw = `/* 庐山 · 元旦 3 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v8';
+const CACHE = 'lushan-v9';
 const CORE = ${JSON.stringify(CORE, null, 2)};
 
 self.addEventListener('install', (e) => {
