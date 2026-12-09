@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>庐山攻略 2026 · 两日路线、索道交通与人均预算</title>
-<meta name="description" content="庐山自由行攻略：160 元通票 7 日有效、索道与观光车怎么选、含鄱口日出、五老峰与三叠泉耗时、两日经典路线、住宿美食和人均预算，一页看完。">
+<title>庐山攻略 · 深圳出发元旦 3 天｜索道、封山备选与日出</title>
+<meta name="description" content="2026.12.31–2027.1.3 深圳往返庐山：K116 / G635 车次、九江站到牯岭、索道停运与五老峰/三叠泉结冰封闭的备选方案、冬季装备和两人预算。">
 <meta name="theme-color" content="#0d1f1a">
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1f1a'/%3E%3Cpath d='M8 46l14-20 8 11 6-8 20 17z' fill='%23f0e8d6'/%3E%3Ccircle cx='45' cy='19' r='5' fill='%23d4713a'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="article">
-<meta property="og:title" content="庐山攻略 · 云中山城两日路线">
-<meta property="og:description" content="160 元通票 7 日有效，索道 7 分钟上山。含鄱口日出、五老峰、三叠泉的真实耗时与人均预算。">
+<meta property="og:title" content="庐山攻略 · 深圳出发元旦 3 天">
+<meta property="og:description" content="12.31 晚卧铺出发，1.1 早到九江：索道停运怎么办、五老峰和三叠泉封闭怎么换、1.3 怎么赶上返深高铁。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -199,7 +199,8 @@ ul,ol{padding:0;list-style:none}
 .tl li.hi::before{background:var(--sun);border-color:var(--sun);box-shadow:0 0 0 3px var(--sun-bg)}
 .tl time{display:block;font:700 11px/1 var(--sans);color:var(--jade);letter-spacing:.1em;font-variant-numeric:tabular-nums;margin-bottom:4px}
 .tl li.hi time{color:var(--sun)}
-.tl b{font-size:15px;font-weight:600;display:block}
+.tl > li > b{font-size:15px;font-weight:600;display:block}
+.tl p b{font-weight:600;color:var(--ink)}
 .tl p{font-size:13px;line-height:1.68;color:var(--muted);margin-top:3px}
 .tl .move{font-size:11.5px;color:var(--faint);margin-top:4px;display:inline-flex;gap:5px;align-items:center}
 .day-label{display:flex;align-items:center;gap:10px;font:600 12px/1 var(--sans);letter-spacing:.14em;color:var(--gold);margin:20px 0 12px}
@@ -330,6 +331,33 @@ ul,ol{padding:0;list-style:none}
 .foot .legal a{color:#8fa397}
 .to-top{display:block;text-align:center;margin-top:22px;font-size:11px;letter-spacing:.2em;color:#8fa397}
 
+/* ============ 行程单 ============ */
+.trip-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
+.trip-facts div{background:var(--card);padding:11px 13px}
+.trip-facts span{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--faint)}
+.trip-facts b{display:block;font:600 16px/1.3 var(--sans);margin-top:3px;font-variant-numeric:tabular-nums}
+.trip-facts i{display:block;font-style:normal;font-size:11px;line-height:1.5;color:var(--muted);margin-top:2px}
+.status{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.st{display:grid;grid-template-columns:26px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.st-tag{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:700 12px/1 var(--sans)}
+.st-tag.ok{background:var(--jade-bg);color:var(--jade)}
+.st-tag.warn{background:var(--sun-bg);color:#9c4a18}
+.st-tag.bad{background:#f3e3e3;color:#9c4343}
+.st b{display:block;font-size:13.5px;font-weight:600}
+.st p{font-size:12px;line-height:1.65;color:var(--muted);margin-top:2px}
+.fallback{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.fb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.fb b{font-size:13px;font-weight:600}
+.fb .fb-tag{font-size:10px;color:#9c4a18;background:var(--sun-bg);border-radius:5px;padding:3px 6px;align-self:start;line-height:1}
+.fb p{grid-column:1/-1;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.gear{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.gear div{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+.gear b{display:block;font-size:12px;font-weight:600}
+.gear span{display:block;font-size:10.5px;line-height:1.55;color:var(--muted);margin-top:2px}
+.dotlist{margin-top:10px}
+.dotlist li{position:relative;padding-left:16px;font-size:12.5px;line-height:1.8;color:var(--ink-3)}
+.dotlist li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--sun)}
+
 /* ============ 动效 & 适配 ============ */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -404,13 +432,14 @@ ul,ol{padding:0;list-style:none}
       <div class="hero-stat"><b>16.9℃</b><span>7–9月均温</span></div>
       <div class="hero-stat"><b>160元</b><span>通票 · 7日有效</span></div>
     </div>
-    <a class="hero-cta" href="#transport">开始规划<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="hero-cta" href="#trip">看行程单<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </header>
 
 <nav class="nav" aria-label="章节导航">
   <div class="nav-inner">
-    <a href="#overview" aria-current="true">概览</a>
+    <a href="#trip" aria-current="true">行程单</a>
+    <a href="#overview">概览</a>
     <a href="#transport">怎么上山</a>
     <a href="#plan">行程</a>
     <a href="#spots">景点</a>
@@ -423,6 +452,111 @@ ul,ol{padding:0;list-style:none}
 </nav>
 
 <main id="main">
+
+
+<!-- ===== 00 本次行程 ===== -->
+<section class="sec" id="trip">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">00 / YOUR TRIP</span>
+        <h2 class="sec-title">深圳出发 · 元旦 3 天</h2>
+      </div>
+    </div>
+    <p class="sec-desc">12 月 31 日晚发车，1 月 1 日早上到九江，1 月 3 日返深，山上住两晚。原则只有一句：<b>索道优先、公路兜底、封闭就换点</b>。</p>
+
+    <div class="trip-facts">
+      <div><span>去程</span><b>K116</b><i>深圳 17:30 → 九江 06:54 +1</i></div>
+      <div><span>返程</span><b>G635</b><i>庐山 16:14 → 深圳北 20:57</i></div>
+      <div><span>山上住宿</span><b>2 晚</b><i>1 月 1 日、2 日住牯岭</i></div>
+      <div><span>日出 / 日落</span><b>07:11 / 17:28</b><i>1 月 1 日 · 含鄱口</i></div>
+    </div>
+    <p class="note" style="margin-top:10px">车次是参考班次，<b>以 12306 为准</b>。按现行 15 天预售期，12 月中旬就要盯票；返程票买<b>可改签</b>的，给索道停运留后路。</p>
+
+    <p class="day-label">12/31 · 深圳 → 九江（卧铺过夜）</p>
+    <ol class="tl">
+      <li><time>16:30</time><b>到深圳站</b><p>K116 17:30 发车。深圳东还有 K1020（19:05 → 次日 08:30 到九江），看你在哪边方便。</p></li>
+      <li><time>17:30</time><b>上车 · 睡觉</b><p>带耳塞、保温杯、充电宝；睡前再核对一遍 1 月 1 日门票预约和酒店地址。</p></li>
+    </ol>
+
+    <p class="day-label">1/1 · 九江 → 牯岭（西线慢游）</p>
+    <ol class="tl">
+      <li><time>06:54</time><b>到九江站 · 出站吃早饭</b><p>炒粉、萝卜饼、瓦罐汤，吃完再走，山上早餐又贵又一般。</p></li>
+      <li><time>07:20</time><b>去索道下站</b><p>57 路 06:40–17:20、40 分钟一班、3 元、约 1 小时；赶时间就打车，约 40 分钟。</p></li>
+      <li><time>08:30</time><b>索道上山 · 放行李</b><p>7 分钟到牯岭，先去酒店寄存，轻装出门。元旦首日人多，首班索道可能排队 30 分钟，尽量 8:15 前到。</p></li>
+      <li><time>10:00</time><b>花径 · 如琴湖</b><p>雪后的红顶小屋和湖面倒影，是山上最省力也最出片的机位。</p></li>
+      <li><time>12:00</time><b>正街午饭</b><p>石耳炖鸡、石鱼蒸蛋；吃完回酒店歇半小时，补个觉。</p></li>
+      <li><time>13:30</time><b>锦绣谷 → 仙人洞</b><p>1.5 公里栈道；<b>结冰封闭就改美庐 + 会议旧址</b>，都在东线。</p></li>
+      <li><time>16:20</time><b>大天池 · 龙首崖日落</b><p>日落 17:28，提前 40 分钟到；台阶结冰就改街心公园。</p></li>
+      <li><time>18:30</time><b>牯岭街晚饭 · 早睡</b><p>第二天 5:50 就要出发看日出。</p></li>
+    </ol>
+
+    <p class="day-label">1/2 · 含鄱口日出 + 东线</p>
+    <ol class="tl">
+      <li class="hi"><time>05:50</time><b>含鄱口看日出</b><p>日出 07:11，提前 1 小时到望鄱亭。观日出早班车从会议中心发车，前一晚问酒店；<b>没有车就让酒店帮忙叫车，或改小天池</b>（步行 30 分钟）。</p></li>
+      <li><time>07:40</time><b>回镇上早餐</b><p>补个回笼觉，9 点半再出门。</p></li>
+      <li class="hi"><time>09:30</time><b>五老峰</b><p>一峰到四峰约 2 小时。<b>结冰会临时封闭</b>，改植物园 + 芦林湖 + 博物馆。</p></li>
+      <li><time>12:30</time><b>午饭</b><p>五老峰站附近农家菜，或回正街吃。</p></li>
+      <li class="hi"><time>14:00</time><b>三叠泉</b><p>缆车往返 80 元。<b>冬季结冰常封闭</b>，改小天池、别墅群，或下山去温泉镇。</p></li>
+      <li><time>17:30</time><b>回正街 · 买伴手礼</b><p>云雾茶、石耳，顺手把行李收拾好。</p></li>
+    </ol>
+
+    <p class="day-label">1/3 · 下山 → 返深</p>
+    <ol class="tl">
+      <li><time>07:30</time><b>索道下山</b><p>停运就走北门观光车，7:30 首班，约 45 分钟。</p></li>
+      <li><time>08:30</time><b>东林寺 · 东林大佛</b><p>就在索道下站旁，免费，1.5 小时；雪后的寺院很安静。</p></li>
+      <li><time>10:30</time><b>白鹿洞书院（可选）</b><p>时间够就去，1 小时；和东林寺同一条环山路，含在通票里。</p></li>
+      <li><time>12:00</time><b>山下午饭</b><p>吃完打车去庐山站，约 20–30 分钟。</p></li>
+      <li><time>16:14</time><b>G635 返深</b><p>深圳北 20:57 到。13:30 到站即可，雪天留足余量；买不到就改九江站 14:28 的 K105，次日 04:20 到深圳。</p></li>
+    </ol>
+
+    <h3 class="sub-h">索道会不会停</h3>
+    <p class="sec-desc" style="margin-top:0">先说结论：按近四年的规律，<b>元旦不在年检期</b>。年检都安排在 5–6 月（2026 年 5/11–6/9、2025 年 6/1–6/20、2024 年 5/17–5/28、2023 年 5/27–6/7），冬天真正要防的是大风和冻雨。冬季运营 7:30–18:30，<b>不受路面结冰影响</b>，这也是雪天它比公路可靠的原因。</p>
+    <ol class="steps" style="margin-top:12px">
+      <li><b>出发前一晚</b><p>打 400-900-6162，一次问清三件事：索道运行吗、南北公路通吗、五老峰和三叠泉开放吗。</p></li>
+      <li><b>当天早上再确认</b><p>看「庐山风景区」公众号或「一机游庐山」公告，再到索道下站看现场大屏。</p></li>
+      <li><b>到九江站后</b><p>问 57 路司机或索道下站服务台，现场信息比网上快。</p></li>
+    </ol>
+
+    <div class="status">
+      <div class="st"><span class="st-tag ok">A</span><div><b>索道正常</b><p>按上面的时间轴走，7 分钟上山；下山留 1 小时余量。</p></div></div>
+      <div class="st"><span class="st-tag warn">B</span><div><b>索道停 · 公路通</b><p>改北门或南门坐观光车，90 元含上下山，单程约 45 分钟。行程顺延 1 小时，返程提前 1.5 小时。</p></div></div>
+      <div class="st"><span class="st-tag bad">C</span><div><b>索道停 · 公路管制</b><p>当天上不了山。启动山下线：东林寺 + 白鹿洞书院 + 秀峰，住九江或温泉镇；1 月 2 日路通再上山，山上行程压成一天。<b>门票 7 日有效，改天入园不用重买。</b></p></div></div>
+    </div>
+    <p class="note" style="margin-top:10px">已经在山上遇到停运：公路通就从北门坐观光车下；公路也封，就在山上多住一晚，别硬赶车。</p>
+
+    <h3 class="sub-h">封了去哪</h3>
+    <div class="fallback">
+      <div class="fb"><b>五老峰</b><span class="fb-tag">封闭</span><p>植物园 1 小时 → 芦林湖 + 博物馆 1 小时 → 美庐 40 分钟，东线观光车一线串完。</p></div>
+      <div class="fb"><b>三叠泉</b><span class="fb-tag">封闭</span><p>小天池看云海日落，或逛别墅群；想泡汤就去山下温泉镇。</p></div>
+      <div class="fb"><b>锦绣谷</b><span class="fb-tag">结冰</span><p>改花径 + 如琴湖 + 美庐 + 会议旧址，全程平路，不爬台阶。</p></div>
+      <div class="fb"><b>含鄱口</b><span class="fb-tag">路封</span><p>改街心公园或小天池看日出；东线早班车可能停驶。</p></div>
+      <div class="fb"><b>山下景区</b><span class="fb-tag">关闭</span><p>东林寺通常不受影响；白鹿洞书院、秀峰以当天公告为准。</p></div>
+    </div>
+
+    <h3 class="sub-h">冬季装备</h3>
+    <div class="gear">
+      <div><b>冰爪</b><span>山下或九江买，20–30 元/副</span></div>
+      <div><b>防滑鞋</b><span>高帮、防水、纹路深</span></div>
+      <div><b>三层穿法</b><span>速干 + 抓绒 + 防风羽绒</span></div>
+      <div><b>小件</b><span>帽子、手套、围巾、厚袜</span></div>
+      <div><b>电子</b><span>充电宝、暖宝宝（贴手机）</span></div>
+      <div><b>其他</b><span>墨镜防雪盲、头灯、保温杯</span></div>
+    </div>
+    <p class="note" style="margin-top:10px"><b>走路不观景：</b>结冰路面用「企鹅步」，重心下沉、脚掌外八；避开屋檐冰凌；每 40–60 分钟进室内回暖。</p>
+
+    <h3 class="sub-h">两个人两天大概花多少</h3>
+    <p class="lede" style="font-size:14px">门票 320（160×2）+ 索道往返 240 + 山上观光车 140 + 住宿 760（380×2 晚）+ 餐饮 600（100×2×3 天）≈ <b>2,060 元</b>，不含深圳往返火车票。索道停运改观光车上下山，还能省 200 左右。</p>
+
+    <h3 class="sub-h">四件事要提前办</h3>
+    <ul class="dotlist">
+      <li>12306：K116 去 + G635 回，返程选可改签</li>
+      <li>「一机游庐山」：1 月 1 日门票，160 元/人，实名预约，能约就尽早约</li>
+      <li>山上酒店：正街或索道口，选可免费取消的</li>
+      <li>美庐：免费但需单独预约，去的话提前约</li>
+    </ul>
+  </div>
+</section>
 
 <!-- ===== 01 概览 ===== -->
 <section class="sec" id="overview">
@@ -455,7 +589,7 @@ ul,ol{padding:0;list-style:none}
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 20l2-3M17 20l-2-3"/><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/></svg>
         <div>
           <b>观光车：山上 70 元 / 含上下山 90 元</b>
-          <p>7 天内不限次乘坐，东线西线随便换乘。旺季 7:00–19:00，淡季 7:30–18:00。<em>1.2 米以下免票</em>。</p>
+          <p>7 天内不限次乘坐，东线西线随便换乘。旺季 7:30–19:00，淡季 7:30–18:00。<em>1.2 米以下免票</em>。</p>
         </div>
       </div>
       <div class="fact">
@@ -514,7 +648,7 @@ ul,ol{padding:0;list-style:none}
 
     <div class="tabp" id="pn-jiujiang" role="tabpanel" aria-labelledby="tb-jiujiang" hidden>
       <ol class="steps">
-        <li><b>57 路公交 → 索道下站</b><p>九江站前广场乘车，票价 3 元，约 1 小时。班次不密，赶时间就打车上山。</p><span class="cost">3 元</span></li>
+        <li><b>57 路公交 → 索道下站</b><p>火车站外广场上车，06:40–17:20、40 分钟一班，票价 3 元，约 1 小时。坐 K116 06:54 到，正好赶 07:20 那班。</p><span class="cost">3 元</span></li>
         <li><b>打车 → 索道下站</b><p>约 40 分钟，60–80 元。四人拼车比公交省 40 分钟。</p><span class="cost">60–80 元</span></li>
         <li><b>索道 or 大巴上山</b><p>索道 7 分钟到牯岭；也可在九江汽车站坐班车走盘山公路，约 1 小时。</p><span class="cost">120 / 90 元</span></li>
       </ol>
@@ -595,7 +729,7 @@ ul,ol{padding:0;list-style:none}
         <h2 class="sec-title">三条路线，照抄就行</h2>
       </div>
     </div>
-    <p class="sec-desc">默认推荐<b>两日经典版</b>：第一天西线慢走，第二天东线看日出 + 爬山。<b>一票七日有效</b>，所以多住一晚不会多花门票钱。</p>
+    <p class="sec-desc">默认推荐<b>两日经典版</b>：第一天西线慢走，第二天东线看日出 + 爬山。<b>一票七日有效</b>，所以多住一晚不会多花门票钱。按你这次 12.31–1.3 来的话，直接用 <a href="#trip" style="color:var(--jade);text-decoration:underline;text-underline-offset:3px">00 的行程单</a>。</p>
 
     <div class="seg" role="tablist" aria-label="行程天数">
       <button role="tab" id="tb-d1" aria-selected="false" aria-controls="pn-d1" tabindex="-1">1 日</button>
@@ -726,7 +860,7 @@ ul,ol{padding:0;list-style:none}
             <div><dt>位置</dt><dd>东线</dd></div>
           </dl>
           <p class="hl"><b>看什么：</b>海拔 1436 米，五座山峰像五位并坐的老人。四峰最险峻，五峰视野最开阔，也是看云海的位置。</p>
-          <p class="tip">07:00–17:30 开放，17:00 停止入园。一峰到四峰约 1 小时，第五峰路窄、要折返，赶时间就止步四峰。全程几乎没有补给，带够水。</p>
+          <p class="tip">07:00–17:30 开放，17:00 停止入园。一峰到四峰约 1 小时，第五峰路窄、要折返，赶时间就止步四峰。全程几乎没有补给，带够水。<b>12–2 月步道结冰会临时封闭</b>，出发前看公告。</p>
         </div>
       </details>
 
@@ -746,7 +880,7 @@ ul,ol{padding:0;list-style:none}
             <div><dt>位置</dt><dd>东线</dd></div>
           </dl>
           <p class="hl"><b>看什么：</b>「不到三叠泉，不算庐山客」。落差 155 米的瀑布分三级跌落，雨季水声震谷；冬季会冻成冰瀑。</p>
-          <p class="tip">往返约 2600 级台阶，缆车（往返 80 / 上行 55 / 下行 35）只到瀑布入口，剩下的路照样要爬。下坡最伤膝，护膝和登山杖很有用。5–8 月 7:00–17:30，其余月份 7:30–17:00。</p>
+          <p class="tip">往返约 2600 级台阶，缆车（往返 80 / 上行 55 / 下行 35）只到瀑布入口，剩下的路照样要爬。下坡最伤膝，护膝和登山杖很有用。5–8 月 7:00–17:30，其余月份 7:30–17:00。<b>冬季结冰常封闭</b>，别把它排成必选项。</p>
         </div>
       </details>
 
@@ -766,7 +900,7 @@ ul,ol{padding:0;list-style:none}
             <div><dt>位置</dt><dd>西线</dd></div>
           </dl>
           <p class="hl"><b>看什么：</b>1.5 公里悬崖栈道，一侧峭壁一侧云海，是庐山最出片的一段路。尽头的仙人洞是《西游记》取景地。</p>
-          <p class="tip">单行线：花径进、仙人洞出，出口就是观光车站。猴子会抢塑料袋里的食物，别边吃边走，也别投喂。</p>
+          <p class="tip">单行线：花径进、仙人洞出，出口就是观光车站。猴子会抢塑料袋里的食物，别边吃边走，也别投喂。结冰时栈道可能临时关闭。</p>
         </div>
       </details>
 
@@ -946,7 +1080,7 @@ ul,ol{padding:0;list-style:none}
             <div><dt>位置</dt><dd>山下</dd></div>
           </dl>
           <p class="hl"><b>看什么：</b>庐山最深的峡谷，两块巨石如门对峙，溪水在谷底连跌成瀑，夏天比山上凉快。</p>
-          <p class="tip">含在通票内。只能原路返回，来回都是台阶；雨后石面很滑，穿防滑鞋。</p>
+          <p class="tip">含在通票内。只能原路返回，来回都是台阶；雨后石面很滑，穿防滑鞋。冬季可能封闭。</p>
         </div>
       </details>
 
@@ -1022,9 +1156,10 @@ ul,ol{padding:0;list-style:none}
         </div>
       </div>
       <div class="calc-opts" role="group" aria-label="交通方式">
-        <button type="button" class="opt" data-group="transport" data-val="120" aria-pressed="true">索道往返 · 120</button>
+        <button type="button" class="opt" data-group="transport" data-val="190" aria-pressed="true">索道 + 山上车 · 190</button>
+        <button type="button" class="opt" data-group="transport" data-val="120" aria-pressed="false">只坐索道 · 120</button>
         <button type="button" class="opt" data-group="transport" data-val="90" aria-pressed="false">观光车上下山 · 90</button>
-        <button type="button" class="opt" data-group="transport" data-val="70" aria-pressed="false">我已上山 · 70</button>
+        <button type="button" class="opt" data-group="transport" data-val="70" aria-pressed="false">已在山上 · 70</button>
       </div>
       <div class="calc-opts" role="group" aria-label="住宿档位">
         <button type="button" class="opt" data-group="hotel" data-val="220" aria-pressed="false">青旅 / 民宿 · 220</button>
@@ -1066,7 +1201,7 @@ ul,ol{padding:0;list-style:none}
         <h2 class="sec-title">含鄱口日出时间表</h2>
       </div>
     </div>
-    <p class="sec-desc">按北纬 29.55°、东经 115.98° 估算，每月 15 日前后。山上地平线更高，<b>实际日出比表中早 5–10 分钟</b>。</p>
+    <p class="sec-desc">按北纬 29.55°、东经 115.98° 估算，每月 15 日前后。山上地平线更高，<b>实际日出比表中早 5–10 分钟</b>。你出行的 1 月 1–3 日：日出 07:11–07:12，日落 17:28–17:30。</p>
     <div class="sun-grid" id="sunGrid">
       <div class="sun-cell" data-month="1"><span>一月</span><b>07:12</b><i>17:39</i></div>
       <div class="sun-cell" data-month="2"><span>二月</span><b>06:57</b><i>18:04</i></div>
@@ -1153,7 +1288,7 @@ ul,ol{padding:0;list-style:none}
 
     <div class="check-wrap">
       <div class="check-head">
-        <div class="row"><b>行前清单</b><span id="ckCount">0 / 15</span></div>
+        <div class="row"><b>行前清单</b><span id="ckCount">0 / 19</span></div>
         <div class="bar"><i id="ckBar"></i></div>
       </div>
       <div class="check-groups" id="checkGroups">
@@ -1171,6 +1306,9 @@ ul,ol{padding:0;list-style:none}
           <label class="check-item"><input type="checkbox" data-ck="rain"><span>雨衣（山上风大，伞不好用）</span></label>
           <label class="check-item"><input type="checkbox" data-ck="torch"><span>头灯或手电（看日落 / 日出）</span></label>
           <label class="check-item"><input type="checkbox" data-ck="power"><span>充电宝</span></label>
+          <label class="check-item"><input type="checkbox" data-ck="crampon"><span>冰爪（山下买，20–30 元）</span></label>
+          <label class="check-item"><input type="checkbox" data-ck="warm"><span>暖宝宝 + 保温杯</span></label>
+          <label class="check-item"><input type="checkbox" data-ck="glasses"><span>墨镜（防雪盲）</span></label>
         </div>
         <div class="check-group">
           <h4>药品</h4>
@@ -1183,6 +1321,7 @@ ul,ol{padding:0;list-style:none}
           <label class="check-item"><input type="checkbox" data-ck="water"><span>水 + 能量棒</span></label>
           <label class="check-item"><input type="checkbox" data-ck="cash"><span>现金 100 元（缆车 / 小吃备用）</span></label>
           <label class="check-item"><input type="checkbox" data-ck="offline"><span>离线地图与山上动线截图</span></label>
+          <label class="check-item"><input type="checkbox" data-ck="status"><span>出发前查索道与封山公告</span></label>
         </div>
       </div>
       <div class="check-foot">
@@ -1210,7 +1349,7 @@ ul,ol{padding:0;list-style:none}
       景区咨询 400-900-6162
     </a>
     <div class="legal">
-      <p>资料来源：庐山市人民政府《庐山 A 级旅游景区简介》（2025-12-31）、庐山风景名胜区 2026 年 1 月 17 日《关于全面推行线上实名预约购票的通告》、<a href="https://www.lushan.gov.cn/" rel="noopener">庐山市政府官网</a>，以及公开的观光车、索道运营信息。本页为旅行者整理的攻略，非景区官方站点。</p>
+      <p>资料来源：庐山市人民政府《庐山 A 级旅游景区简介》（2025-12-31）、庐山风景名胜区 2026 年 1 月 17 日《关于全面推行线上实名预约购票的通告》、<a href="https://www.lushan.gov.cn/" rel="noopener">庐山市政府官网</a>，九江市文化广电旅游局《庐山追雪行动指南》（2026-01-20）、庐山交通索道年度检修公告，以及公开的观光车、索道运营信息；车次参考 12306。本页为旅行者整理的攻略，非景区官方站点。</p>
       <p>照片欠奉，因为云海和日出只能亲自去看。— 下一站</p>
     </div>
     <a class="to-top" href="#top">回到顶部 ↑</a>
@@ -1312,7 +1451,7 @@ ul,ol{padding:0;list-style:none}
   });
 
   /* 预算计算器 */
-  var state={pax:2,nights:1,transport:120,hotel:380,cable:0};
+  var state={pax:2,nights:1,transport:190,hotel:380,cable:0};
   var fmt=function(n){return '¥'+n.toLocaleString('zh-CN')};
   function render(){
     var ticket=state.pax*160;

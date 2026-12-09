@@ -1,6 +1,6 @@
 /* 庐山攻略 · 离线缓存（Stale-While-Revalidate）
    页面内容更新后，把 CACHE 版本号 +1 即可让老访客换新 */
-const CACHE = 'lushan-v3';
+const CACHE = 'lushan-v4';
 const SCOPE = self.registration.scope;
 const INDEX = new URL('index.html', SCOPE).href;
 const CORE = [SCOPE, INDEX, new URL('apple-touch-icon.png', SCOPE).href];
