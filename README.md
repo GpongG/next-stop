@@ -1,91 +1,72 @@
-# 庐山旅行攻略 · Next Stop
+# 庐山 · 元旦 3 天｜Next Stop
 
-![庐山攻略移动端预览](screenshots/hero.png)
+2026.12.31 – 2027.1.3 深圳往返庐山的多页式移动攻略。**1 个总览 + 3 天 + 4 个工具页 + 8 个景点页**，一页回答一个问题，离线也能查。
 
-一个只用移动端的庐山自由行攻略页：**单文件、零依赖、零外链请求**，直接放在 GitHub Pages 上就能用。
+![首页](screenshots/home.jpg)
 
-> 线上示例路径：`https://<你的用户名>.github.io/<仓库名>/`
+## 页面结构
 
-
-## 特点
-
-- **单文件交付**：`index.html` 内联全部 CSS / JS / SVG，整页只有 1 个 HTML 请求。
-- **没有图片请求**：封面山景、图标全部是手写 SVG，不依赖图床、字体 CDN。
-- **移动优先**：390px 宽度设计，`viewport-fit=cover` + 安全区适配，触控目标 ≥ 40px。
-- **可离线**：Service Worker 先联网、1.8 秒没响应就回落到缓存，山上没信号也能打开。
-- **原生交互**：行程切换、景点筛选、预算计算器、行前清单（localStorage 持久化）。
-- **无障碍**：语义化标签、`aria-selected` 选项卡、键盘方向键切换、`prefers-reduced-motion` 降级。
-
-## 本地预览
-
-```bash
-# 任选一种
-python3 -m http.server 8000
-npx serve .
+```
+index.html              总览：状态卡、车次、三天卡片、四个入口
+day-1.html              1/1 抵达 · 西线
+day-2.html              1/2 日出 · 东线
+day-3.html              1/3 下山 · 返程
+transport.html          去程 / 返程 / 索道 / 观光车 / 57 路
+backup.html             索道停运、景点封闭的应对
+spots.html              8 个景点索引
+spot-*.html             单个景点：怎么到、冬季状态、关闭替代
+info.html               预算、清单、订票、装备
+404.html                GitHub Pages 兜底
 ```
 
-然后打开 <http://localhost:8000>。Service Worker 只在 HTTPS / localhost 生效。
+导航：底部固定 4 个标签（行程 / 交通 / 应急 / 实用），二级页顶部是「← 返回」，三级页加面包屑和上一页/下一页。
+
+## 本地运行
+
+```bash
+npm run build          # 生成 17 个 HTML + sw.js（零依赖，Node 18+）
+npm run serve          # http://localhost:8000
+```
+
+也可以直接 `node build.mjs` 后 `python3 -m http.server 8000`。`file://` 打开时 Service Worker 不会注册，其余功能正常。
+
+## 改内容
+
+| 改什么 | 去哪 |
+| --- | --- |
+| 车次、日期、电话 | `src/data.mjs` 顶部的 `TRIP` |
+| 每天的行程时间轴 | `src/data.mjs` 的 `DAYS` |
+| 景点文案、用时、替代点 | `src/data.mjs` 的 `SPOTS` |
+| 页面标题、导航、页脚 | `src/render.mjs` |
+| 单页正文（交通/应急/实用/首页） | `build.mjs` |
+| 配色、字号、间距 | `assets/app.css` 的 `:root` 和组件区 |
+| 行前清单 | `src/data.mjs` 的 `CHECKLIST` |
+
+改完执行 `node build.mjs`，再把 `build.mjs` 里的 `CACHE = 'lushan-v6'` 版本号 +1，老访客才会换缓存。
+
+## 性能
+
+| 指标 | 数值 |
+| --- | --- |
+| 首屏请求 | 3（HTML + 共享 CSS + 共享 JS） |
+| 首页传输 | ≈ 9.5 KB gzip（HTML 3.6 + CSS 5.1 + JS 0.8） |
+| 后续翻页 | HTML ≈ 2.5 KB，CSS/JS 复用缓存 |
+| 第三方脚本 / 字体 / 图片 | 0 / 0 / 0 |
+| 离线 | 17 页 + 静态资源全量预缓存 |
+
+没有框架、没有构建依赖；`build.mjs` 只做模板拼接，产物是纯静态 HTML。
 
 ## 部署到 GitHub Pages
 
 ```bash
-git init
-git add .
-git commit -m "庐山攻略"
-git branch -M main
-git remote add origin https://github.com/<你的用户名>/<仓库名>.git
+git remote add origin https://github.com/<用户名>/<仓库名>.git
 git push -u origin main
 ```
 
-然后在仓库里：**Settings → Pages → Build and deployment**
+仓库 **Settings → Pages → Deploy from a branch → `main` / `(root)`**。所有路径都是相对的，项目页子路径也能用。
 
-- Source 选 `Deploy from a branch`
-- Branch 选 `main`，目录选 `/ (root)`
-- 保存，等 1 分钟左右即可访问 `https://<用户名>.github.io/<仓库名>/`
+## 内容说明
 
-不需要构建、不需要 Actions、不需要改任何路径（全部是相对路径）。
+票价、索道、封山与天气会变，页面里的时间与价格以景区当天公告为准（咨询 400-900-6162）。返程 G635 16:14 为参考班次，以 12306 出票为准。
 
-## 改内容
-
-| 想改什么 | 去哪里找 |
-| --- | --- |
-| 本次行程（12.31–1.3） | `index.html` 搜「00 / YOUR TRIP」 |
-| 票价 / 时间 / 规则 | `index.html` 搜「01 / OVERVIEW」附近的 `.facts` |
-| 行程路线 | 搜「03 / ITINERARY」，三个 `.tabp` 分别是一日、两日、三日 |
-| 景点卡片 | 搜「04 / SPOTS」，每张 `<details class="spot">` 就是一处景点，`data-tags` 控制筛选 |
-| 预算单价 | 搜 `var state=`，`transport` / `hotel` / `cable` 都是单价 |
-| 日出日落 | 搜「07 / SUNRISE」，直接改 `.sun-cell` 里的时间 |
-| 行前清单 | 搜「09 / CHECKLIST」里的 `data-ck` 项 |
-
-改完页面后，记得把 `sw.js` 里的 `CACHE = 'lushan-v3'` 版本号 +1，否则老访客会继续看缓存。
-
-## 目录结构
-
-```
-index.html            整站（内联 CSS / JS / SVG）
-sw.js                 Service Worker：1.8 秒网络优先，失败回落缓存
-apple-touch-icon.png  iOS 主屏图标
-screenshots/          README 预览图，不参与页面加载
-```
-
-## 性能预算
-
-| 指标 | 数值 |
-| --- | --- |
-| 首屏请求数 | 1（HTML） |
-| 传输体积（gzip） | ≈ 28 KB |
-| 第三方脚本 / 字体 / 图片 | 0 |
-| 构建步骤 | 无 |
-
-页面只用 `transform` / `opacity` 做动画，没有滚动监听，导航高亮走 `IntersectionObserver`。
-
-## 内容来源
-
-- 庐山市人民政府《庐山 A 级旅游景区简介》（2025-12-31）
-- 庐山风景名胜区《关于全面推行线上实名预约购票的通告》（2026-01-17）
-- 九江市文化广电旅游局《庐山追雪行动指南》（2026-01-20）
-- 庐山交通索道年度检修公告、12306 参考车次
-
-票价、开放时间与预约规则会调整，出行前以「一机游庐山」小程序和景区公告为准（咨询电话 400-900-6162）。
-
-本页为旅行者整理的攻略，非景区官方站点。
+来源：庐山市人民政府《庐山 A 级旅游景区简介》、庐山风景区线上实名预约通告、九江市文旅局《庐山追雪行动指南》、庐山交通索道检修公告、12306。
