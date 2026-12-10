@@ -10,11 +10,19 @@
     var count = document.getElementById('ckCount');
     var bar = document.getElementById('ckBar');
     var total = boxes.length;
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.check-group'));
 
     function update() {
       var done = boxes.filter(function (b) { return b.checked; }).length;
       if (count) count.textContent = done + ' / ' + total;
       if (bar) bar.style.width = (done / total * 100) + '%';
+      groups.forEach(function (g) {
+        var all = g.querySelectorAll('[data-ck]');
+        var n = 0;
+        for (var i = 0; i < all.length; i++) if (all[i].checked) n++;
+        var out = g.querySelector('.check-sub span');
+        if (out) out.textContent = n + ' / ' + all.length;
+      });
     }
 
     boxes.forEach(function (b) {

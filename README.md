@@ -13,13 +13,13 @@
 ## 页面结构
 
 ```
-index.html              总览：顶部三入口、车次、两天卡片、出门四件事
+index.html              总览：顶部三入口、车次、两天卡片
 day-1.html              12/31 晚上车 + 1/1 抵达 · 西线
 day-2.html              1/2 日出 · 返程（三档切换）
-backup.html             索道停运、景点封闭的应对 + 山上交通速查
+backup.html             紧急处置：电话、索道三种状态、两条行动线
 spots.html              8 个景点索引
-spot-*.html             单个景点：怎么到、冬季状态、关闭替代
-info.html               预算（可调）、清单、订票、装备
+spot-*.html             单个景点：为什么去、拍照取景点、怎么到、冬季状态、关闭替代
+info.html               预算（可调）、四组行前清单、安全与电话
 404.html                GitHub Pages 兜底
 ```
 
@@ -41,7 +41,7 @@ npm run serve          # http://localhost:8000
 
 也可以直接 `node build.mjs` 后 `python3 -m http.server 8000`。`file://` 打开时 Service Worker 不会注册，其余功能正常。
 
-**改完内容记得把 `build.mjs` 里的 `CACHE = 'lushan-v11'` 版本号 +1**，否则离线缓存还是旧页面。
+**改完内容记得把 `build.mjs` 里的 `CACHE = 'lushan-v39'` 版本号 +1**，否则离线缓存还是旧页面。
 
 ## 改内容
 
@@ -49,7 +49,7 @@ npm run serve          # http://localhost:8000
 | --- | --- |
 | 车次、日期、电话 | `src/data.mjs` 的 `TRIP` |
 | 每天的行程 / 1/2 三条路线 | `src/data.mjs` 的 `DAYS`（`routes`） |
-| 景点文案、用时、替代点 | `src/data.mjs` 的 `SPOTS` |
+| 景点文案、用时、拍照点、替代点 | `src/data.mjs` 的 `SPOTS` |
 | 地图搜索词与城市 | `src/data.mjs` 的 `MAP` |
 | 页面标题、导航、页脚 | `src/render.mjs` |
 | 单页正文（交通/应急/实用/首页） | `build.mjs` |

@@ -31,6 +31,7 @@ ul,ol{padding:0;list-style:none}
 .skip{position:absolute;left:16px;top:-60px;z-index:99;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px}
 .skip:focus{top:12px}
 .wrap{max-width:620px;margin:0 auto;padding:0 20px}
+.wrap.home{padding-top:26px}
 
 /* ---------- 顶栏 ---------- */
 .topbar{
@@ -195,6 +196,10 @@ ul,ol{padding:0;list-style:none}
 .bar{height:4px;background:#e9e4d8;border-radius:9px;margin-top:9px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--jade),var(--jade-2));border-radius:9px;transition:width .35s ease}
 .checks{padding:2px 15px 6px}
+.check-group + .check-group{border-top:1px solid var(--line)}
+.check-sub{display:flex;justify-content:space-between;align-items:baseline;padding:11px 15px 0}
+.check-sub b{font-size:12px;font-weight:600;color:var(--muted)}
+.check-sub span{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
 .check{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13px;color:var(--ink-2);cursor:pointer;border-bottom:1px solid rgba(13,31,26,.05);min-height:44px}
 .check:last-child{border-bottom:0}
 .check input{appearance:none;-webkit-appearance:none;width:19px;height:19px;flex:0 0 auto;border:1.5px solid #c3c0b2;border-radius:6px;background:#fff;position:relative;margin:0;transition:.15s}
@@ -205,11 +210,6 @@ ul,ol{padding:0;list-style:none}
 .check-foot button{font-size:11px;color:var(--faint);text-decoration:underline;text-underline-offset:3px}
 .check-foot small{font-size:10px;color:var(--faint)}
 
-/* ---------- 双栏信息 ---------- */
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.info{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
-.info b{display:block;font-size:12.5px;font-weight:600}
-.info span{display:block;font-size:10.5px;line-height:1.55;color:var(--muted);margin-top:2px}
 
 /* ---------- 页脚 ---------- */
 .foot{background:var(--ink);color:#c8d2c9;margin-top:36px;padding:30px 0 calc(26px + var(--safe-b))}

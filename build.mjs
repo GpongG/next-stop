@@ -12,17 +12,8 @@ function write(file, html) {
 
 /* ---------------- 首页 ---------------- */
 const homeBody = `${masthead()}
-<div class="wrap">
-  <div class="sec-head"><h2>两天怎么走</h2></div>
+<div class="wrap home">
   ${DAYS.map(dayCard).join('\n  ')}
-
-  <div class="sec-head"><h2>出门前四件事</h2></div>
-  <ul class="gl-list">
-    <li>12306：去程、返程都已定，返程 17:19 别记错</li>
-    <li>「一机游庐山」：1 月 1 日门票，160 元/人</li>
-    <li>山上酒店：正街或索道口，可免费取消</li>
-    <li>美庐：免费，但要单独预约</li>
-  </ul>
 </div>`;
 
 write('index.html', page({
@@ -104,6 +95,10 @@ SPOTS.forEach((s, i) => {
 
   <div class="block"><h2>为什么去</h2>${s.why.map(p => `<p>${p}</p>`).join('')}</div>
 
+  <div class="block"><h2>拍照取景点</h2>
+    <div class="line-list">${s.shots.map(([n, t]) => `<div class="line-row"><b>${n}</b><p class="small muted">${t}</p></div>`).join('')}</div>
+  </div>
+
   <div class="block"><h2>怎么到</h2>
     <ol class="steps">${s.how.map(p => `<li><p>${p}</p></li>`).join('')}</ol>
   </div>
@@ -135,58 +130,35 @@ const backupBody = `<div class="wrap">
   </div>
 
   <ol class="steps">
-    <li><b>索道运行吗</b><p>年检之外，大风和冻雨都可能临时停。</p></li>
+    <li><b>索道运行吗</b><p>大风、冻雨都可能临时停运。</p></li>
     <li><b>南北公路通吗</b><p>公路通就能坐观光车上山，45 分钟。</p></li>
     <li><b>五老峰 / 三叠泉开放吗</b><p>结冰会临时封闭，只影响这两个点。</p></li>
   </ol>
-  <p class="small muted" style="margin-top:2px">也可以看「庐山风景区」公众号、「一机游庐山」公告，或到索道下站问服务台。</p>
+  <p class="small muted" style="margin-top:2px">也可以看「庐山风景区」公众号公告，或到索道下站问服务台。</p>
 
   <div class="sub-h">索道的三种状态</div>
   <div class="state"><span class="k ok">A</span><div><b>索道正常</b><p>按 Day 2 三条路线走，15:30 前到庐山站。元旦首日排队约 30 分钟，8:15 前到。</p></div></div>
-  <div class="state"><span class="k warn">B</span><div><b>索道停 · 公路通</b><p>改北门或南门坐观光车，90 元含上下山，单程约 45 分钟。当天再提前 1 小时下山，13:00 前上观光车。</p></div></div>
-  <div class="state"><span class="k bad">C</span><div><b>索道停 · 公路管制</b><p>1/1 上不了山：先走山下线（${mlink('东林寺', '东林寺')} + ${mlink('白鹿洞', '白鹿洞书院')} + ${mlink('秀峰', '秀峰')}），住九江或温泉镇。1/2 早上 7:30 若恢复，上山只走含鄱口 + 五老峰，14:00 前下山；仍不通就直接山下 → 庐山站。</p></div></div>
-
-  <div class="sub-h">山上交通速查</div>
-  <dl class="meta-grid">
-    <div><dt>索道运营</dt><dd>冬季 7:30–18:30</dd></div>
-    <div><dt>索道票价</dt><dd>往返 120 / 上 75 / 下 65</dd></div>
-    <div><dt>观光车</dt><dd>山上 70 / 含上下山 90</dd></div>
-    <div><dt>年检</dt><dd>近四年都在 5–6 月</dd></div>
-  </dl>
-  <div class="line-list" style="margin-top:10px">
-    <div class="line-row"><b>西线</b><p class="small muted">会议中心 → 正街 → 花径 → 仙人洞 → 大天池 → 电站大坝</p></div>
-    <div class="line-row"><b>东线</b><p class="small muted">运管所 → 美庐 → 会议旧址 → 芦林大桥 → 含鄱口 → 植物园 → 五老峰 → 三叠泉</p></div>
-  </div>
-  <p class="small muted" style="margin-top:10px">观光车 7 天内不限次；旺季 7:30–19:00，淡季 7:30–18:00，末班后只能走回镇上。57 路：九江站外广场 → 索道下站，06:40–17:20，40 分钟一班，3 元，约 1 小时。</p>
-
-  <div class="sub-h">封了去哪</div>
-  <div class="alt-row"><b>${mlink('五老峰', '五老峰')}</b><span class="tag">封闭</span><p>${mlink('植物园', '植物园')} 1 小时 → ${mlink('芦林湖', '芦林湖')} + ${mlink('博物馆', '博物馆')} 1 小时 → ${mlink('美庐', '美庐')} 40 分钟，东线观光车一线串完。</p></div>
-  <div class="alt-row"><b>${mlink('三叠泉', '三叠泉')}</b><span class="tag">封闭</span><p>改 ${mlink('小天池', '小天池')} 看云海，或逛别墅群；返程日别再去温泉镇。</p></div>
-  <div class="alt-row"><b>${mlink('锦绣谷', '锦绣谷')}</b><span class="tag">结冰</span><p>改${mlink('花径', '花径')} + ${mlink('如琴湖', '如琴湖')} + ${mlink('美庐', '美庐')} + ${mlink('会议旧址', '会议旧址')}，全程平路，不爬台阶。</p></div>
-  <div class="alt-row"><b>${mlink('含鄱口', '含鄱口')}</b><span class="tag">路封</span><p>改${mlink('街心公园', '街心公园')}或${mlink('小天池', '小天池')}看日出；东线早班车可能停驶。</p></div>
-  <div class="alt-row"><b>山下景区</b><span class="tag">关闭</span><p>${mlink('东林寺', '东林寺')}通常不受影响；${mlink('白鹿洞书院', '白鹿洞书院')}、${mlink('秀峰', '秀峰')}以当天公告为准。</p></div>
+  <div class="state"><span class="k warn">B</span><div><b>索道停 · 公路通</b><p>改北门或南门坐观光车，90 元含上下山，单程约 45 分钟。13:00 前上观光车下山。</p></div></div>
+  <div class="state"><span class="k bad">C</span><div><b>索道停 · 公路管制</b><p>1/1 上不了山：改走山下线，住九江或温泉镇，具体见下面「还在九江」。</p></div></div>
 
   <div class="sub-h">已经在山上</div>
   <ul class="gl-list">
-    <li>公路通：最晚 13:00 从北门坐观光车下山，约 45 分钟。</li>
     <li>公路也封：马上改签或多住一晚，别赌 17:19。</li>
-    <li>索道恢复后立刻下山，15:30 前到庐山站才算稳。</li>
+    <li>索道恢复立刻下山，15:30 前到庐山站才稳。</li>
   </ul>
 
   <div class="sub-h">还在九江</div>
   <ul class="gl-list">
-    <li>1/1 先把行李寄存在九江站或索道下站，走山下线：${mlink('东林寺', '东林寺')}（免费）→ ${mlink('白鹿洞书院', '白鹿洞书院')}（含通票）→ ${mlink('秀峰', '秀峰')}。</li>
-    <li>1/2 7:30 索道若恢复，直接上山走${mlink('含鄱口', '含鄱口')} + ${mlink('五老峰', '五老峰')}，14:00 下山；不恢复就去庐山站。</li>
+    <li>1/1 行李寄存九江站或索道下站，走山下线：${mlink('东林寺', '东林寺')}（免费）→ ${mlink('白鹿洞书院', '白鹿洞书院')}（含通票）→ ${mlink('秀峰', '秀峰')}。</li>
+    <li>1/2 7:30 恢复就上山走${mlink('含鄱口', '含鄱口')} + ${mlink('五老峰', '五老峰')}，14:00 下山；不恢复直接去庐山站。</li>
     <li>住宿改九江市区或温泉镇，别住山上等。</li>
   </ul>
-
-  <p class="note" style="margin-top:18px">门票 7 日有效，但这次只有 1/2 一个上山窗口。冬季装备：冰爪（山下 20–30 元/副）、高帮防滑鞋、三层穿法、暖宝宝、墨镜。</p>
 
 </div>`;
 
 write('backup.html', page({
-  title: '应急 · 索道停运与五老峰三叠泉封闭｜庐山元旦 2 天',
-  desc: '索道停运怎么上山、五老峰和三叠泉结冰封闭后的替代点位，以及 1/2 17:19 返程前的处置方案。',
+  title: '应急 · 索道停运与封山处置｜庐山元旦 2 天',
+  desc: '电话 400-900-6162、索道三种状态、已经在山上和还在九江的两条行动线，1/2 17:19 返程前的紧急处置。',
 
   body: backupBody,
   back: 'index.html',
@@ -198,8 +170,8 @@ write('backup.html', page({
 const infoBody = `<div class="wrap">
   <div class="page-head">
     <span class="eyebrow">实用 / INFO</span>
-    <h1 class="page-title">装备、预算、订票</h1>
-    <p class="page-lead">按 2 人、山上 1 晚算。点按钮改人数和档位，合计会实时变；大交通不含在预算里。</p>
+    <h1 class="page-title">预算、清单与订票</h1>
+    <p class="page-lead">按 2 人、山上 1 晚算。点按钮改人数和档位，合计会实时变；大交通不含在预算里。下面清单勾选状态只存在你的手机里。</p>
   </div>
 
   <div class="calc" id="budget">
@@ -241,24 +213,6 @@ const infoBody = `<div class="wrap">
 
   ${checklist()}
 
-  <div class="sub-h">现在要办的四件事</div>
-  <ul class="gl-list">
-    <li>12306：去程、返程都已定，返程 17:19 别记错</li>
-    <li>「一机游庐山」：1 月 1 日门票，160 元/人，实名预约</li>
-    <li>山上酒店：正街或索道口，选可免费取消的</li>
-    <li>美庐：免费，但要在小程序单独预约</li>
-  </ul>
-
-  <div class="sub-h">冬季装备</div>
-  <div class="info-grid">
-    <div class="info"><b>冰爪</b><span>山下或九江买，20–30 元/副</span></div>
-    <div class="info"><b>防滑鞋</b><span>高帮、防水、纹路深</span></div>
-    <div class="info"><b>三层穿法</b><span>速干 + 抓绒 + 防风羽绒</span></div>
-    <div class="info"><b>小件</b><span>帽子、手套、围巾、厚袜</span></div>
-    <div class="info"><b>电子</b><span>充电宝、暖宝宝（贴手机）</span></div>
-    <div class="info"><b>其他</b><span>墨镜防雪盲、头灯、保温杯</span></div>
-  </div>
-
   <div class="sub-h">安全五条</div>
   <ul class="gl-list">
     <li>走路不观景，观景不走路；结冰用「企鹅步」。</li>
@@ -275,8 +229,8 @@ const infoBody = `<div class="wrap">
 </div>`;
 
 write('info.html', page({
-  title: '实用 · 装备、预算与订票｜庐山元旦 2 天',
-  desc: '2 人庐山元旦预算：门票、索道、观光车、住宿、餐饮可点选调整，冬季装备清单与订票步骤。',
+  title: '实用 · 预算、清单与订票｜庐山元旦 2 天',
+  desc: '2 人庐山元旦预算：门票、索道、观光车、住宿、餐饮可点选调整；四组行前清单（含冬季装备）与安全、电话。',
   body: infoBody,
   back: 'index.html',
   backLabel: '返回行程总览',
@@ -303,7 +257,7 @@ write('404.html', page({
 /* ---------------- Service Worker ---------------- */
 const CORE = ['./', ...written.map(f => './' + f), './assets/app.css', './assets/app.js', './apple-touch-icon.png'];
 const sw = `/* 庐山 · 元旦 2 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v37';
+const CACHE = 'lushan-v42';
 const CORE = ${JSON.stringify(CORE, null, 2)};
 
 self.addEventListener('install', (e) => {

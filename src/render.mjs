@@ -62,7 +62,7 @@ export function foot() {
   <h3>${TRIP.name}</h3>
   <p>信息更新于 ${TRIP.updated}。票价、索道与封山状态以景区当天公告为准。</p>
   <a class="tel" href="tel:4009006162">景区咨询 400-900-6162</a>
-  <div class="legal">来源：庐山市人民政府《庐山 A 级旅游景区简介》、庐山风景区线上实名预约通告、九江市文旅局《庐山追雪行动指南》、庐山交通索道检修公告；车次参考 12306。本页为旅行者整理的攻略，非景区官方站点。</div>
+  <div class="legal">本页为旅行者整理的攻略，非景区官方站点；资料来源见<a href="info.html">实用页</a>。</div>
 </div></footer>`;
 }
 
@@ -178,9 +178,13 @@ export function routes(d) {
 }
 
 export function checklist() {
+  const total = CHECKLIST.reduce((n, g) => n + g.items.length, 0);
   return `<div class="check-wrap">
-  <div class="check-head"><div class="row"><b>行前清单</b><span id="ckCount">0 / ${CHECKLIST.length}</span></div><div class="bar"><i id="ckBar"></i></div></div>
-  <div class="checks">${CHECKLIST.map(([k, label]) => `<label class="check"><input type="checkbox" data-ck="${k}"><span>${label}</span></label>`).join('')}</div>
+  <div class="check-head"><div class="row"><b>行前清单</b><span id="ckCount">0 / ${total}</span></div><div class="bar"><i id="ckBar"></i></div></div>
+  ${CHECKLIST.map(g => `<div class="check-group">
+    <div class="check-sub"><b>${g.title}</b><span>0 / ${g.items.length}</span></div>
+    <div class="checks">${g.items.map(([k, label]) => `<label class="check"><input type="checkbox" data-ck="${k}"><span>${label}</span></label>`).join('')}</div>
+  </div>`).join('\n  ')}
   <div class="check-foot"><button type="button" id="ckReset">清空重来</button><small>只保存在你的手机里</small></div>
 </div>`;
 }
