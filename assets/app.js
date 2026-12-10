@@ -392,6 +392,7 @@
   }
   function setup(opt) {
     var host = opt.host, img = opt.img, key = opt.key, custom = false;
+    var defaultSrc = img.getAttribute('src') || '';
     var upLabel = opt.label || '换封面';
     var resetLabel = opt.resetLabel || '恢复默认';
     var upAria = opt.aria || '从相册换封面';
@@ -421,8 +422,13 @@
       btn.setAttribute('aria-label', resetAria);
     }
     function clearCustom() {
-      img.hidden = true;
-      img.removeAttribute('src');
+      if (defaultSrc) {
+        img.src = defaultSrc;
+        img.hidden = false;
+      } else {
+        img.hidden = true;
+        img.removeAttribute('src');
+      }
       host.classList.remove('has-cover');
       custom = false;
       btn.textContent = upLabel;

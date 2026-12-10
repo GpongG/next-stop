@@ -196,7 +196,7 @@ export function spotCover(s) {
     <path d="M0 236 C58 220 110 236 168 224 C228 212 278 232 338 220 C396 210 446 228 506 216 C564 206 606 222 640 214 L640 320 L0 320Z" fill="url(#csR2)"/>
     <path d="M0 282 C72 268 136 282 208 274 C284 264 348 280 424 270 C494 262 566 276 640 266 L640 320 L0 320Z" fill="${p.r[2]}"/>
   </svg></div>
-  <img class="cover-photo" alt="" hidden>
+  <img class="cover-photo" src="assets/photos/cover-${s.slug}.jpg" alt="" decoding="async">
   <span class="cover-name">${s.name}</span>
 </div>`;
 }

@@ -1,5 +1,5 @@
 /* 庐山 · 元旦 2 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v49';
+const CACHE = 'lushan-v50';
 const CORE = [
   "./",
   "./index.html",
@@ -20,7 +20,26 @@ const CORE = [
   "./404.html",
   "./assets/app.css",
   "./assets/app.js",
-  "./apple-touch-icon.png"
+  "./apple-touch-icon.png",
+  "./assets/photos/cover-hanpokou.jpg",
+  "./assets/photos/shot-hanpokou-0.jpg",
+  "./assets/photos/cover-wulaofeng.jpg",
+  "./assets/photos/shot-wulaofeng-0.jpg",
+  "./assets/photos/cover-sandiequan.jpg",
+  "./assets/photos/shot-sandiequan-0.jpg",
+  "./assets/photos/cover-jinxiugu.jpg",
+  "./assets/photos/shot-jinxiugu-0.jpg",
+  "./assets/photos/shot-jinxiugu-1.jpg",
+  "./assets/photos/cover-huaijing.jpg",
+  "./assets/photos/shot-huaijing-0.jpg",
+  "./assets/photos/shot-huaijing-1.jpg",
+  "./assets/photos/cover-datianchi.jpg",
+  "./assets/photos/shot-datianchi-0.jpg",
+  "./assets/photos/cover-meilu.jpg",
+  "./assets/photos/shot-meilu-0.jpg",
+  "./assets/photos/cover-donglin.jpg",
+  "./assets/photos/shot-donglin-0.jpg",
+  "./assets/photos/shot-donglin-1.jpg"
 ];
 
 self.addEventListener('install', (e) => {

@@ -101,7 +101,7 @@ SPOTS.forEach((s, i) => {
     <div class="line-list">${s.shots.map(([n, t], i) => `<div class="line-row shot-row">
       <span class="shot" data-shot="${s.slug}-${i}">
         <span class="shot-art" aria-hidden="true">${shotThumb(s, i)}</span>
-        <img class="shot-photo" alt="" hidden>
+        <img class="shot-photo" src="assets/photos/shot-${s.slug}-${i}.jpg" alt="" loading="lazy" decoding="async">
       </span>
       <span class="shot-txt"><b>${n}</b><p class="small muted">${t}</p></span>
     </div>`).join('')}</div>
@@ -276,9 +276,17 @@ write('404.html', page({
 }));
 
 /* ---------------- Service Worker ---------------- */
-const CORE = ['./', ...written.map(f => './' + f), './assets/app.css', './assets/app.js', './apple-touch-icon.png'];
+const PHOTOS = [];
+SPOTS.forEach(s => {
+  PHOTOS.push(`assets/photos/cover-${s.slug}.jpg`);
+  s.shots.forEach((_, i) => PHOTOS.push(`assets/photos/shot-${s.slug}-${i}.jpg`));
+});
+PHOTOS.forEach(p => {
+  if (!fs.existsSync(p)) throw new Error('缺少照片: ' + p);
+});
+const CORE = ['./', ...written.map(f => './' + f), './assets/app.css', './assets/app.js', './apple-touch-icon.png', ...PHOTOS.map(p => './' + p)];
 const sw = `/* 庐山 · 元旦 2 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v49';
+const CACHE = 'lushan-v50';
 const CORE = ${JSON.stringify(CORE, null, 2)};
 
 self.addEventListener('install', (e) => {
