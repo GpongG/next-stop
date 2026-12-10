@@ -1,6 +1,15 @@
-import { TRIP, DAYS, SPOTS, CHECKLIST } from './data.mjs';
+import { TRIP, DAYS, SPOTS, CHECKLIST, MAP } from './data.mjs';
 
 const GLYPH = { sun: 'sun', peak: 'peak', water: 'water', gorge: 'gorge', lake: 'lake', house: 'house', temple: 'temple' };
+
+export function amapUrl(q, city) {
+  return 'https://uri.amap.com/search?keyword=' + encodeURIComponent(q) + '&city=' + encodeURIComponent(city || '九江') + '&callnative=1';
+}
+
+export function mlink(text, key) {
+  const m = MAP[key] || { q: key || text, city: '九江' };
+  return `<a class="mlink" href="${amapUrl(m.q, m.city)}" target="_blank" rel="noopener" data-map data-q="${m.q}" data-city="${m.city}" data-name="${text}" aria-haspopup="dialog" aria-label="地图：${text}">${text}<span class="mi" aria-hidden="true">↗</span></a>`;
+}
 
 const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4"/></symbol>
@@ -44,7 +53,7 @@ export function crumbs(items) {
 
 export function foot() {
   return `<footer class="foot"><div class="wrap">
-  <h3>庐山 · 元旦 3 天</h3>
+  <h3>${TRIP.name}</h3>
   <p>信息更新于 ${TRIP.updated}。票价、索道与封山状态以景区当天公告为准。</p>
   <a class="tel" href="tel:4009006162">景区咨询 400-900-6162</a>
   <div class="legal">来源：庐山市人民政府《庐山 A 级旅游景区简介》、庐山风景区线上实名预约通告、九江市文旅局《庐山追雪行动指南》、庐山交通索道检修公告；车次参考 12306。本页为旅行者整理的攻略，非景区官方站点。</div>
@@ -79,6 +88,7 @@ ${bar}
 ${footer ? foot() : ''}
 ${tabbar(active)}
 ${sprite()}
+<noscript><style>.seg{display:none}.route[hidden]{display:block}</style></noscript>
 <script src="assets/app.js" defer></script>
 </body>
 </html>`;
@@ -98,7 +108,7 @@ export function timeline(d) {
   return `<ol class="tl">${d.items.map(it => `
   <li${it.hi ? ' class="hi"' : ''}>
     <time>${it.time}</time>
-    <span class="tt">${it.title}</span>
+    <span class="tt">${it.map ? mlink(it.title, it.map) : it.title}</span>
     <p>${it.text}</p>
     ${it.cost ? `<span class="cost">${it.cost}</span>` : ''}
     ${it.spot ? `<a class="go" href="spot-${it.spot}.html">看详情</a>` : ''}
@@ -135,18 +145,29 @@ export function masthead() {
   </svg></div>
   <div class="mast-inner">
     <div class="mast-top"><span>NEXT STOP</span></div>
-    <p class="mast-kicker">深圳出发 · 元旦 3 天</p>
+    <p class="mast-kicker">深圳出发 · 元旦 2 天</p>
     <h1>庐山</h1>
-    <p class="mast-dates">${TRIP.dates} · 山上住 2 晚</p>
+    <p class="mast-dates">${TRIP.dates} · 山上住 1 晚</p>
     <p class="mast-quote">不识庐山真面目，只缘身在此山中。</p>
     <div class="mast-facts">
-      <div><b>2 晚</b><span>牯岭镇</span></div>
+      <div><b>1 晚</b><span>牯岭镇</span></div>
       <div><b>07:11</b><span>1/2 日出</span></div>
       <div><b>7 分钟</b><span>索道上山</span></div>
       <div><b>160 元</b><span>通票 · 7 日</span></div>
     </div>
   </div>
 </header>`;
+}
+
+export function routes(d) {
+  const tabs = d.routes.map((r, i) => `<button type="button" role="tab" id="rt-${r.id}" aria-controls="rp-${r.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${r.label}<em>${r.tag}</em></button>`).join('');
+  const panels = d.routes.map((r, i) => `<div class="route" id="rp-${r.id}" role="tabpanel" aria-labelledby="rt-${r.id}"${i === 0 ? '' : ' hidden'}>
+    <p class="route-sum">${r.summary}</p>
+    ${r.warn ? `<p class="note route-warn">${r.warn}</p>` : ''}
+    ${timeline(r)}
+    <p class="route-foot">${r.foot}</p>
+  </div>`).join('');
+  return `<div class="seg" role="tablist" aria-label="1 月 2 日上午怎么走">${tabs}</div><div class="routes">${panels}</div>`;
 }
 
 export function checklist() {

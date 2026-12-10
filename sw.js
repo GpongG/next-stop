@@ -1,11 +1,10 @@
-/* 庐山 · 元旦 3 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v10';
+/* 庐山 · 元旦 2 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
+const CACHE = 'lushan-v11';
 const CORE = [
   "./",
   "./index.html",
   "./day-1.html",
   "./day-2.html",
-  "./day-3.html",
   "./spots.html",
   "./spot-hanpokou.html",
   "./spot-wulaofeng.html",

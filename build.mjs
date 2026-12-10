@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import { DAYS, SPOTS, TRIP, CHECKLIST } from './src/data.mjs';
-import { page, masthead, dayCard, timeline, spotRow, crumbs, checklist } from './src/render.mjs';
+import { page, masthead, dayCard, timeline, spotRow, crumbs, checklist, routes, mlink } from './src/render.mjs';
 
+fs.rmSync('day-3.html', { force: true });
 const written = [];
 function write(file, html) {
   fs.writeFileSync(file, html);
@@ -11,12 +12,12 @@ function write(file, html) {
 /* ---------------- 首页 ---------------- */
 const homeBody = `${masthead()}
 <div class="wrap">
-  <div class="sec-head"><h2>三天怎么走</h2><a href="spots.html">景点索引</a></div>
+  <div class="sec-head"><h2>两天怎么走</h2><a href="spots.html">景点索引</a></div>
   ${DAYS.map(dayCard).join('\n  ')}
 
   <div class="sec-head"><h2>出门前四件事</h2></div>
   <ul class="gl-list">
-    <li>12306：去程已定；返程买可改签的</li>
+    <li>12306：去程、返程都已定，返程 17:19 别记错</li>
     <li>「一机游庐山」：1 月 1 日门票，160 元/人</li>
     <li>山上酒店：正街或索道口，可免费取消</li>
     <li>美庐：免费，但要单独预约</li>
@@ -24,8 +25,8 @@ const homeBody = `${masthead()}
 </div>`;
 
 write('index.html', page({
-  title: '庐山 · 元旦 3 天｜深圳出发行程总览',
-  desc: '2026.12.31–2027.1.3 深圳往返庐山：三天行程、索道与封山备选、交通和预算，一页一页查。',
+  title: '庐山 · 元旦 2 天｜深圳出发行程总览',
+  desc: '2026.12.31–2027.1.2 深圳往返庐山：两天行程、索道与封山备选、交通和预算，一页一页查。',
   active: 'plan',
   body: homeBody,
   footer: true
@@ -41,15 +42,15 @@ function dayPage(d) {
     <div class="chips">${d.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
   </div>
 
-  <div class="sec-head"><h2>时间轴</h2><span class="small muted">点「看详情」查单个景点</span></div>
-  ${timeline(d)}
+  <div class="sec-head"><h2>${d.routes ? '选一条走' : '时间轴'}</h2><span class="small muted">${d.routes ? '点标签切换，15:30 前到庐山站' : '点「看详情」查单个景点'}</span></div>
+  ${d.routes ? routes(d) : timeline(d)}
 
   <p class="note" style="margin-top:18px">${d.note}</p>
 
 </div>`;
 
   write(d.file, page({
-    title: `第 ${d.n} 天 · ${d.date} ${d.theme.split(' · ')[0]}｜庐山元旦 3 天`,
+    title: `第 ${d.n} 天 · ${d.date} ${d.theme.split(' · ')[0]}｜庐山元旦 2 天`,
     desc: d.lead.replace(/<[^>]+>/g, ''),
     active: 'plan',
     body,
@@ -74,7 +75,7 @@ const spotsBody = `<div class="wrap">
 </div>`;
 
 write('spots.html', page({
-  title: '景点索引 · 庐山元旦 3 天',
+  title: '景点索引 · 庐山元旦 2 天',
   desc: '这趟庐山会去的 8 个景点：含鄱口、五老峰、三叠泉、锦绣谷、花径、大天池、美庐、东林寺。',
   active: 'plan',
   body: spotsBody,
@@ -91,7 +92,7 @@ SPOTS.forEach((s, i) => {
   ${crumbs([{ label: '行程', href: 'index.html' }, { label: `第 ${s.day} 天`, href: day.file }, { label: s.name }])}
   <div class="hero-line">
     <span class="eyebrow">第 ${s.day} 天 · ${s.where}</span>
-    <h1>${s.name}</h1>
+    <h1>${mlink(s.name, s.name.split(' · ')[0])}</h1>
     <p class="page-lead">${s.lead}</p>
     <div class="chips">${s.tags.map(t => `<span class="chip">${t}</span>`).join('')}</div>
   </div>
@@ -118,7 +119,7 @@ SPOTS.forEach((s, i) => {
 </div>`;
 
   write(`spot-${s.slug}.html`, page({
-    title: `${s.name} · 第 ${s.day} 天｜庐山元旦 3 天`,
+    title: `${s.name} · 第 ${s.day} 天｜庐山元旦 2 天`,
     desc: s.lead,
     active: 'plan',
     body,
@@ -133,25 +134,26 @@ const transportBody = `<div class="wrap">
   <div class="page-head">
     <span class="eyebrow">交通 / TRANSPORT</span>
     <h1 class="page-title">每一段怎么接</h1>
-    <p class="page-lead">去程深圳东卧铺过夜，回程庐山站高铁。山上只靠<b>索道 + 观光车</b>，末班时间要记牢。</p>
+    <p class="page-lead">去程深圳东卧铺过夜，回程 ${mlink('庐山站', '庐山站')} 17:19 到 ${mlink('光明城', '光明城站')}。山上只靠<b>索道 + 观光车</b>，末班时间要记牢。</p>
   </div>
 
   <div class="sub-h">去程 · 12/31 → 1/1</div>
   <ol class="steps">
-    <li><b>19:58 深圳东上车</b><p>卧铺过夜。带耳塞、保温杯、充电宝，睡前把 1 月 1 日门票预约和酒店地址核对一遍。</p><span class="cost">11 小时 26 分</span></li>
-    <li><b>07:24 到九江站</b><p>出站先吃早饭：炒粉、萝卜饼、瓦罐汤。</p></li>
-    <li><b>07:50 去索道下站</b><p>带行李建议打车，约 40 分钟、60–80 元；想省钱坐 57 路（08:00 一班），3 元、约 1 小时。</p><span class="cost">打车 60–80 / 公交 3 元</span></li>
+    <li><b>19:58 ${mlink('深圳东', '深圳东站')} 上车</b><p>卧铺过夜。带耳塞、保温杯、充电宝，睡前把 1 月 1 日门票预约和酒店地址核对一遍。</p><span class="cost">11 小时 26 分</span></li>
+    <li><b>07:24 到 ${mlink('九江站', '九江站')}</b><p>出站先吃早饭：炒粉、萝卜饼、瓦罐汤。</p></li>
+    <li><b>07:50 去 ${mlink('索道下站', '索道下站')}</b><p>带行李建议打车，约 40 分钟、60–80 元；想省钱坐 57 路（08:00 一班），3 元、约 1 小时。</p><span class="cost">打车 60–80 / 公交 3 元</span></li>
     <li><b>08:40 索道上山</b><p>7 分钟到牯岭，往返 120 元。元旦首日可能排队 30 分钟。</p><span class="cost">往返 120 元</span></li>
-    <li><b>09:10 牯岭镇</b><p>先去酒店寄存行李，入住一般 14:00 后。</p></li>
+    <li><b>09:10 ${mlink('牯岭镇', '牯岭镇')}</b><p>先去酒店寄存行李，入住一般 14:00 后。</p></li>
   </ol>
 
-  <div class="sub-h">返程 · 1/3</div>
+  <div class="sub-h">返程 · 1/2</div>
   <ol class="steps">
-    <li><b>07:30 索道下山</b><p>停运就走北门观光车，也是 7:30 首班，约 45 分钟。</p></li>
-    <li><b>08:30 东林寺</b><p>索道下站旁，免费，1.5 小时；行李寄存在下站。</p></li>
-    <li><b>13:30 到庐山站</b><p>从索道下站打车 20–30 分钟，雪天多留 15 分钟。</p></li>
-    <li><b>16:14 G635</b><p>庐山 → 深圳北 20:57，4 小时 43 分。以最终出票为准；改九江站可坐 14:28 的 K105。</p><span class="cost">参考车次</span></li>
+    <li><b>13:40 前索道下山</b><p>Day 2 三条路线都按这个点倒排；索道停运就走北门观光车，再提前 45 分钟。</p></li>
+    <li><b>14:10 打车去 ${mlink('庐山站', '庐山站')}</b><p>索道下站出发约 25 分钟，雪天多留 15 分钟。</p><span class="cost">60–80 元</span></li>
+    <li><b>15:30 前到站</b><p>17:19 发车，留 1 小时 49 分缓冲。</p></li>
+    <li><b>17:19 ${mlink('庐山站', '庐山站')} → ${mlink('光明城', '光明城站')} 22:03</b><p>4 小时 44 分，以最终出票为准。</p><span class="cost">22:03 到光明城</span></li>
   </ol>
+  <p class="note" style="margin-top:10px"><b>返程日没有第二班：</b>14:40 还没到索道站，就放弃最后一个点直接下山。</p>
 
   <div class="sub-h">索道</div>
   <dl class="meta-grid">
@@ -176,8 +178,8 @@ const transportBody = `<div class="wrap">
 </div>`;
 
 write('transport.html', page({
-  title: '交通 · 深圳东到九江、索道与 57 路｜庐山元旦 3 天',
-  desc: '深圳东 19:58 到九江 07:24，九江站到索道下站的打车/57 路方案，索道与观光车时间、返程庐山站高铁。',
+  title: '交通 · 深圳东到九江、索道与 17:19 返程｜庐山元旦 2 天',
+  desc: '深圳东 19:58 到九江 07:24，九江站到索道下站方案，索道与观光车时间，1/2 17:19 庐山到光明城 22:03。',
   active: 'transport',
   body: transportBody,
   back: 'index.html',
@@ -190,7 +192,7 @@ const backupBody = `<div class="wrap">
   <div class="page-head">
     <span class="eyebrow">应急 / BACKUP</span>
     <h1 class="page-title">索道停了、山封了怎么办</h1>
-    <p class="page-lead">先记住一个电话：<b>400-900-6162</b>。出发前一晚、当天早上各打一次，问三件事。</p>
+    <p class="page-lead">先记住一个电话：<b>400-900-6162</b>。出发前一晚、当天早上各打一次，问三件事。返程只有 <b>17:19</b> 一班，所有判断都要往前赶。</p>
   </div>
 
   <ol class="steps">
@@ -201,38 +203,39 @@ const backupBody = `<div class="wrap">
   <p class="small muted" style="margin-top:2px">也可以看「庐山风景区」公众号、「一机游庐山」公告，或到索道下站问服务台。</p>
 
   <div class="sub-h">索道的三种状态</div>
-  <div class="state"><span class="k ok">A</span><div><b>索道正常</b><p>按三天行程走。元旦首日排队约 30 分钟，8:15 前到。</p></div></div>
-  <div class="state"><span class="k warn">B</span><div><b>索道停 · 公路通</b><p>改北门或南门坐观光车，90 元含上下山，单程约 45 分钟。行程顺延 1 小时，返程提前 1.5 小时。</p></div></div>
-  <div class="state"><span class="k bad">C</span><div><b>索道停 · 公路管制</b><p>当天上不了山。启动山下线：东林寺 + 白鹿洞书院 + 秀峰，住九江或温泉镇；1 月 2 日路通再上山。<b>门票 7 日有效，改天入园不用重买。</b></p></div></div>
+  <div class="state"><span class="k ok">A</span><div><b>索道正常</b><p>按 Day 2 三条路线走，15:30 前到庐山站。元旦首日排队约 30 分钟，8:15 前到。</p></div></div>
+  <div class="state"><span class="k warn">B</span><div><b>索道停 · 公路通</b><p>改北门或南门坐观光车，90 元含上下山，单程约 45 分钟。当天再提前 1 小时下山，13:00 前上观光车。</p></div></div>
+  <div class="state"><span class="k bad">C</span><div><b>索道停 · 公路管制</b><p>1/1 上不了山：先走山下线（${mlink('东林寺', '东林寺')} + 白鹿洞 + 秀峰），住九江或温泉镇。1/2 早上 7:30 若恢复，上山只走含鄱口 + 五老峰，14:00 前下山；仍不通就直接山下 → 庐山站。</p></div></div>
 
   <div class="sub-h">封了去哪</div>
-  <div class="alt-row"><b>五老峰</b><span class="tag">封闭</span><p>植物园 1 小时 → 芦林湖 + 博物馆 1 小时 → 美庐 40 分钟，东线观光车一线串完。</p></div>
-  <div class="alt-row"><b>三叠泉</b><span class="tag">封闭</span><p>小天池看云海日落，或逛别墅群；想泡汤就去山下温泉镇。</p></div>
-  <div class="alt-row"><b>锦绣谷</b><span class="tag">结冰</span><p>改花径 + 如琴湖 + 美庐 + 会议旧址，全程平路，不爬台阶。</p></div>
-  <div class="alt-row"><b>含鄱口</b><span class="tag">路封</span><p>改街心公园或小天池看日出；东线早班车可能停驶。</p></div>
+  <div class="alt-row"><b>${mlink('五老峰', '五老峰')}</b><span class="tag">封闭</span><p>植物园 1 小时 → 芦林湖 + 博物馆 1 小时 → 美庐 40 分钟，东线观光车一线串完。</p></div>
+  <div class="alt-row"><b>${mlink('三叠泉', '三叠泉')}</b><span class="tag">封闭</span><p>改 ${mlink('小天池', '小天池')} 看云海，或逛别墅群；返程日别再去温泉镇。</p></div>
+  <div class="alt-row"><b>${mlink('锦绣谷', '锦绣谷')}</b><span class="tag">结冰</span><p>改花径 + 如琴湖 + 美庐 + 会议旧址，全程平路，不爬台阶。</p></div>
+  <div class="alt-row"><b>${mlink('含鄱口', '含鄱口')}</b><span class="tag">路封</span><p>改街心公园或小天池看日出；东线早班车可能停驶。</p></div>
   <div class="alt-row"><b>山下景区</b><span class="tag">关闭</span><p>东林寺通常不受影响；白鹿洞书院、秀峰以当天公告为准。</p></div>
 
   <div class="sub-h">已经在山上</div>
   <ul class="gl-list">
-    <li>公路通：从北门坐观光车下山，约 45 分钟。</li>
-    <li>公路也封：山上多住一晚，车票改签，别硬赶。</li>
-    <li>索道恢复后优先下山，给返程留 2 小时余量。</li>
+    <li>公路通：最晚 13:00 从北门坐观光车下山，约 45 分钟。</li>
+    <li>公路也封：马上改签或多住一晚，别赌 17:19。</li>
+    <li>索道恢复后立刻下山，15:30 前到庐山站才算稳。</li>
   </ul>
 
   <div class="sub-h">还在九江</div>
   <ul class="gl-list">
-    <li>先把行李寄存在九江站或索道下站。</li>
-    <li>山下线：东林寺（免费）→ 白鹿洞书院（含通票）→ 秀峰。</li>
-    <li>住宿改九江市区或温泉镇，1 月 2 日再看路况上山。</li>
+    <li>1/1 先把行李寄存在九江站或索道下站，走山下线：${mlink('东林寺', '东林寺')}（免费）→ 白鹿洞书院（含通票）→ 秀峰。</li>
+    <li>1/2 7:30 索道若恢复，直接上山走含鄱口 + 五老峰，14:00 下山；不恢复就去庐山站。</li>
+    <li>住宿改九江市区或温泉镇，别住山上等。</li>
   </ul>
 
-  <p class="note" style="margin-top:18px">冬季装备：冰爪（山下 20–30 元/副）、高帮防滑鞋、三层穿法、暖宝宝、墨镜。结冰路面用「企鹅步」，避开屋檐冰凌。</p>
+  <p class="note" style="margin-top:18px">门票 7 日有效，但这次只有 1/2 一个上山窗口。冬季装备：冰爪（山下 20–30 元/副）、高帮防滑鞋、三层穿法、暖宝宝、墨镜。</p>
 
 </div>`;
 
 write('backup.html', page({
-  title: '应急 · 索道停运与五老峰三叠泉封闭｜庐山元旦 3 天',
-  desc: '索道停运怎么上山、五老峰和三叠泉结冰封闭后的替代点位，以及已经在山上/还在九江的两套处置方案。',
+  title: '应急 · 索道停运与五老峰三叠泉封闭｜庐山元旦 2 天',
+  desc: '索道停运怎么上山、五老峰和三叠泉结冰封闭后的替代点位，以及 1/2 17:19 返程前的处置方案。',
+
   active: 'backup',
   body: backupBody,
   back: 'index.html',
@@ -245,27 +248,51 @@ const infoBody = `<div class="wrap">
   <div class="page-head">
     <span class="eyebrow">实用 / INFO</span>
     <h1 class="page-title">装备、预算、订票</h1>
-    <p class="page-lead">按 2 人、山上 2 晚算。大交通不含在下面的预算里。</p>
+    <p class="page-lead">按 2 人、山上 1 晚算。点按钮改人数和档位，合计会实时变；大交通不含在预算里。</p>
   </div>
 
-  <div class="budget">
-    <p class="cap">山上两天 · 2 人</p>
-    <p class="num"><span>¥</span>2,060</p>
-    <div class="lines">
-      <div><span>门票</span><b>¥320</b></div>
-      <div><span>索道往返</span><b>¥240</b></div>
-      <div><span>观光车</span><b>¥140</b></div>
-      <div><span>住宿 2 晚</span><b>¥760</b></div>
-      <div><span>餐饮 3 天</span><b>¥600</b></div>
+  <div class="calc" id="budget">
+    <div class="calc-row">
+      <span class="lb">人数<small>1.2 米以下免票</small></span>
+      <div class="stepper">
+        <button type="button" data-step="-1" aria-label="减少一人">−</button>
+        <output id="paxOut">2</output>
+        <button type="button" data-step="1" aria-label="增加一人">+</button>
+      </div>
     </div>
+    <div class="calc-opts" data-group="hotel" role="group" aria-label="住宿档位">
+      <button type="button" class="opt" data-val="220" aria-pressed="false">民宿 · 220</button>
+      <button type="button" class="opt" data-val="380" aria-pressed="true">舒适 · 380</button>
+      <button type="button" class="opt" data-val="600" aria-pressed="false">景观 · 600</button>
+    </div>
+    <div class="calc-opts" data-group="transport" role="group" aria-label="交通方式">
+      <button type="button" class="opt" data-val="190" aria-pressed="true">索道 + 山上车 · 190</button>
+      <button type="button" class="opt" data-val="90" aria-pressed="false">观光车上下山 · 90</button>
+    </div>
+    <div class="calc-opts" data-group="cable" role="group" aria-label="三叠泉缆车">
+      <button type="button" class="opt" data-val="0" aria-pressed="true">不坐三叠泉缆车</button>
+      <button type="button" class="opt" data-val="80" aria-pressed="false">加三叠泉缆车 · 80</button>
+    </div>
+    <div class="total" aria-live="polite">
+      <p class="cap">两天 1 晚 · 合计</p>
+      <p class="num"><span>¥</span><b id="totalOut">1,480</b></p>
+      <p class="pp">人均 <b id="perOut">¥740</b></p>
+      <div class="lines">
+        <div><span>门票</span><b id="bdTicket">¥320</b></div>
+        <div><span>交通</span><b id="bdTransport">¥380</b></div>
+        <div><span>缆车</span><b id="bdCable">¥0</b></div>
+        <div><span>住宿</span><b id="bdHotel">¥380</b></div>
+        <div><span>餐饮</span><b id="bdMeal">¥400</b></div>
+      </div>
+    </div>
+    <p class="hint">门票 160/人、住宿 1 晚、餐饮 100/人/天 × 2 天；不含往返火车票。</p>
   </div>
-  <p class="small muted" style="margin-top:8px">门票 160×2，索道 120×2，观光车 70×2，住宿 380×2 晚，餐饮 100×2 人×3 天。索道停运改观光车上下山，还能省 200 左右。</p>
 
   ${checklist()}
 
   <div class="sub-h">现在要办的四件事</div>
   <ul class="gl-list">
-    <li>12306：返程票买可改签的</li>
+    <li>12306：去程、返程都已定，返程 17:19 别记错</li>
     <li>「一机游庐山」：1 月 1 日门票，160 元/人，实名预约</li>
     <li>山上酒店：正街或索道口，选可免费取消的</li>
     <li>美庐：免费，但要在小程序单独预约</li>
@@ -297,8 +324,8 @@ const infoBody = `<div class="wrap">
 </div>`;
 
 write('info.html', page({
-  title: '实用 · 装备、预算与订票｜庐山元旦 3 天',
-  desc: '2 人庐山元旦预算约 2060 元：门票、索道、观光车、住宿、餐饮明细，冬季装备清单与订票步骤。',
+  title: '实用 · 装备、预算与订票｜庐山元旦 2 天',
+  desc: '2 人庐山元旦预算：门票、索道、观光车、住宿、餐饮可点选调整，冬季装备清单与订票步骤。',
   active: 'info',
   body: infoBody,
   back: 'index.html',
@@ -315,8 +342,8 @@ const notFound = `<div class="wrap">
   </div>
 </div>`;
 write('404.html', page({
-  title: '页面不存在｜庐山元旦 3 天',
-  desc: '页面不存在，回庐山元旦 3 天行程总览。',
+  title: '页面不存在｜庐山元旦 2 天',
+  desc: '页面不存在，回庐山元旦 2 天行程总览。',
   active: 'plan',
   body: notFound,
   back: 'index.html',
@@ -326,8 +353,8 @@ write('404.html', page({
 
 /* ---------------- Service Worker ---------------- */
 const CORE = ['./', ...written.map(f => './' + f), './assets/app.css', './assets/app.js', './apple-touch-icon.png'];
-const sw = `/* 庐山 · 元旦 3 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v10';
+const sw = `/* 庐山 · 元旦 2 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
+const CACHE = 'lushan-v11';
 const CORE = ${JSON.stringify(CORE, null, 2)};
 
 self.addEventListener('install', (e) => {

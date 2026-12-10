@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>实用 · 装备、预算与订票｜庐山元旦 3 天</title>
-<meta name="description" content="2 人庐山元旦预算约 2060 元：门票、索道、观光车、住宿、餐饮明细，冬季装备清单与订票步骤。">
+<title>实用 · 装备、预算与订票｜庐山元旦 2 天</title>
+<meta name="description" content="2 人庐山元旦预算：门票、索道、观光车、住宿、餐饮可点选调整，冬季装备清单与订票步骤。">
 <meta name="theme-color" content="#0d1f1a">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1f1a'/%3E%3Cpath d='M8 46l14-20 8 11 6-8 20 17z' fill='%23f0e8d6'/%3E%3Ccircle cx='45' cy='19' r='5' fill='%23a95a24'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="article">
-<meta property="og:title" content="实用 · 装备、预算与订票｜庐山元旦 3 天">
-<meta property="og:description" content="2 人庐山元旦预算约 2060 元：门票、索道、观光车、住宿、餐饮明细，冬季装备清单与订票步骤。">
+<meta property="og:title" content="实用 · 装备、预算与订票｜庐山元旦 2 天">
+<meta property="og:description" content="2 人庐山元旦预算：门票、索道、观光车、住宿、餐饮可点选调整，冬季装备清单与订票步骤。">
 <meta property="og:locale" content="zh_CN">
 <link rel="stylesheet" href="assets/app.css">
 </head>
@@ -26,21 +26,45 @@
   <div class="page-head">
     <span class="eyebrow">实用 / INFO</span>
     <h1 class="page-title">装备、预算、订票</h1>
-    <p class="page-lead">按 2 人、山上 2 晚算。大交通不含在下面的预算里。</p>
+    <p class="page-lead">按 2 人、山上 1 晚算。点按钮改人数和档位，合计会实时变；大交通不含在预算里。</p>
   </div>
 
-  <div class="budget">
-    <p class="cap">山上两天 · 2 人</p>
-    <p class="num"><span>¥</span>2,060</p>
-    <div class="lines">
-      <div><span>门票</span><b>¥320</b></div>
-      <div><span>索道往返</span><b>¥240</b></div>
-      <div><span>观光车</span><b>¥140</b></div>
-      <div><span>住宿 2 晚</span><b>¥760</b></div>
-      <div><span>餐饮 3 天</span><b>¥600</b></div>
+  <div class="calc" id="budget">
+    <div class="calc-row">
+      <span class="lb">人数<small>1.2 米以下免票</small></span>
+      <div class="stepper">
+        <button type="button" data-step="-1" aria-label="减少一人">−</button>
+        <output id="paxOut">2</output>
+        <button type="button" data-step="1" aria-label="增加一人">+</button>
+      </div>
     </div>
+    <div class="calc-opts" data-group="hotel" role="group" aria-label="住宿档位">
+      <button type="button" class="opt" data-val="220" aria-pressed="false">民宿 · 220</button>
+      <button type="button" class="opt" data-val="380" aria-pressed="true">舒适 · 380</button>
+      <button type="button" class="opt" data-val="600" aria-pressed="false">景观 · 600</button>
+    </div>
+    <div class="calc-opts" data-group="transport" role="group" aria-label="交通方式">
+      <button type="button" class="opt" data-val="190" aria-pressed="true">索道 + 山上车 · 190</button>
+      <button type="button" class="opt" data-val="90" aria-pressed="false">观光车上下山 · 90</button>
+    </div>
+    <div class="calc-opts" data-group="cable" role="group" aria-label="三叠泉缆车">
+      <button type="button" class="opt" data-val="0" aria-pressed="true">不坐三叠泉缆车</button>
+      <button type="button" class="opt" data-val="80" aria-pressed="false">加三叠泉缆车 · 80</button>
+    </div>
+    <div class="total" aria-live="polite">
+      <p class="cap">两天 1 晚 · 合计</p>
+      <p class="num"><span>¥</span><b id="totalOut">1,480</b></p>
+      <p class="pp">人均 <b id="perOut">¥740</b></p>
+      <div class="lines">
+        <div><span>门票</span><b id="bdTicket">¥320</b></div>
+        <div><span>交通</span><b id="bdTransport">¥380</b></div>
+        <div><span>缆车</span><b id="bdCable">¥0</b></div>
+        <div><span>住宿</span><b id="bdHotel">¥380</b></div>
+        <div><span>餐饮</span><b id="bdMeal">¥400</b></div>
+      </div>
+    </div>
+    <p class="hint">门票 160/人、住宿 1 晚、餐饮 100/人/天 × 2 天；不含往返火车票。</p>
   </div>
-  <p class="small muted" style="margin-top:8px">门票 160×2，索道 120×2，观光车 70×2，住宿 380×2 晚，餐饮 100×2 人×3 天。索道停运改观光车上下山，还能省 200 左右。</p>
 
   <div class="check-wrap">
   <div class="check-head"><div class="row"><b>行前清单</b><span id="ckCount">0 / 16</span></div><div class="bar"><i id="ckBar"></i></div></div>
@@ -50,7 +74,7 @@
 
   <div class="sub-h">现在要办的四件事</div>
   <ul class="gl-list">
-    <li>12306：返程票买可改签的</li>
+    <li>12306：去程、返程都已定，返程 17:19 别记错</li>
     <li>「一机游庐山」：1 月 1 日门票，160 元/人，实名预约</li>
     <li>山上酒店：正街或索道口，选可免费取消的</li>
     <li>美庐：免费，但要在小程序单独预约</li>
@@ -105,6 +129,7 @@
 <symbol id="i-temple" viewBox="0 0 24 24"><path d="M12 2l8 5H4z"/><path d="M5 21v-7h14v7"/><path d="M9 21v-4h6v4"/><path d="M3 21h18"/></symbol>
 <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10 4 4 8 4 15a5 5 0 0 0 5 5c7 0 11-6 11-16z"/><path d="M4 20L15 9"/></symbol>
 </svg>
+<noscript><style>.seg{display:none}.route[hidden]{display:block}</style></noscript>
 <script src="assets/app.js" defer></script>
 </body>
 </html>

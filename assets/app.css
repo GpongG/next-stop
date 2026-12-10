@@ -1,5 +1,5 @@
 /* ============================================================
-   庐山 · 元旦 3 天  共享样式
+   庐山 · 元旦 2 天  共享样式
    设计变量集中在 :root，改配色只动这里
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box}
@@ -191,13 +191,6 @@ ul,ol{padding:0;list-style:none}
 .alt-row a{color:var(--jade);text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- 预算 / 清单 ---------- */
-.budget{background:var(--ink);color:#f4efe2;border-radius:18px;padding:18px}
-.budget .cap{font-size:10.5px;letter-spacing:.18em;color:#9fb0a4}
-.budget .num{font:600 34px/1 var(--sans);letter-spacing:-.02em;margin-top:7px;font-variant-numeric:tabular-nums}
-.budget .num span{font-size:16px;font-weight:500;color:#e0d6c0;margin-right:2px}
-.budget .lines{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(244,239,226,.14)}
-.budget .lines div{display:flex;justify-content:space-between;font-size:11.5px;color:#9fb0a4}
-.budget .lines b{color:#e8e2d2;font-weight:500;font-variant-numeric:tabular-nums}
 .check-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:10px}
 .check-head{padding:13px 15px 11px;border-bottom:1px solid var(--line)}
 .check-head .row{display:flex;justify-content:space-between;align-items:baseline}
@@ -239,7 +232,6 @@ ul,ol{padding:0;list-style:none}
   .mast-facts b{font-size:12px}
   .mast-facts span{font-size:9px}
   .info-grid,.grid2{grid-template-columns:1fr}
-  .budget .lines{grid-template-columns:1fr}
 }
 
 /* ---------- 补充：首页顶行 / 面包屑 ---------- */
@@ -252,3 +244,53 @@ ul,ol{padding:0;list-style:none}
 .line-row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
 .line-row b{display:block;font-size:12.5px;font-weight:600;margin-bottom:2px}
 .mast-top,.mast-kicker,.mast-dates,.mast-quote{text-shadow:0 1px 16px rgba(8,20,16,.55)}
+
+/* ---------- 路线切换 ---------- */
+.seg{display:flex;gap:4px;padding:4px;background:#e9e4d8;border-radius:14px;margin:14px 0 2px}
+.seg button{flex:1;min-height:46px;border-radius:11px;font-size:13px;color:var(--ink-3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.seg button em{font-style:normal;font-size:9.5px;color:var(--faint);letter-spacing:.1em}
+.seg button[aria-selected="true"]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(13,31,26,.12)}
+.seg button[aria-selected="true"] em{color:var(--sun)}
+.route[hidden]{display:none}
+.route-sum{font-size:12.5px;line-height:1.7;color:var(--muted);margin-top:14px}
+.route-warn{margin-top:10px}
+.route-foot{margin-top:16px;font-size:11.5px;color:var(--jade);font-weight:600}
+
+/* ---------- 预算面板 ---------- */
+.calc{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-top:12px}
+.calc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.calc-row .lb{font-size:14px;font-weight:500}
+.calc-row .lb small{display:block;font-size:11px;color:var(--faint);font-weight:400;margin-top:2px}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff;flex:0 0 auto}
+.stepper button{width:42px;height:42px;font-size:19px;display:grid;place-items:center;line-height:1}
+.stepper output{min-width:34px;text-align:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.calc-opts{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.calc-opts .opt{font-size:11.5px;line-height:1;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink-3)}
+.calc-opts .opt[aria-pressed="true"]{border-color:var(--jade);background:var(--jade-bg);color:#245c48;font-weight:600}
+.total{background:linear-gradient(160deg,#142b23,#0d1f1a);color:#f4efe2;padding:18px;margin:12px;border-radius:14px}
+.total .cap{font-size:10.5px;letter-spacing:.18em;color:#9fb0a4}
+.total .num{font:600 34px/1 var(--sans);margin-top:6px;font-variant-numeric:tabular-nums}
+.total .num span{font-size:16px;color:#e0d6c0;margin-right:2px}
+.total .num b{font-weight:600}
+.total .pp{font-size:11.5px;color:#b9c9bf;margin-top:4px}
+.total .pp b{color:#f4efe2;font-size:15px;font-variant-numeric:tabular-nums}
+.total .lines{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(244,239,226,.14)}
+.total .lines div{display:flex;justify-content:space-between;font-size:11.5px;color:#9fb0a4}
+.total .lines b{color:#e8e2d2;font-weight:500;font-variant-numeric:tabular-nums}
+.hint{font-size:10.5px;line-height:1.6;color:var(--faint);padding:10px 16px 13px}
+
+/* ---------- 地图链接 / 弹层 ---------- */
+.mlink{color:inherit;text-decoration:none;border-bottom:1px dashed rgba(47,107,87,.45);padding-bottom:1px}
+.mlink .mi{font-size:9.5px;color:var(--jade);margin-left:1px;vertical-align:1px}
+.map-mask{position:fixed;inset:0;z-index:90;background:rgba(8,20,16,.46);opacity:0;transition:opacity .2s}
+.map-mask.on{opacity:1}
+.map-sheet{position:fixed;left:0;right:0;bottom:0;z-index:91;background:var(--card);border-radius:20px 20px 0 0;padding:18px 20px calc(18px + var(--safe-b));max-width:620px;margin:0 auto;transform:translateY(100%);transition:transform .24s ease}
+.map-sheet.on{transform:none}
+.map-sheet h3{font:600 16px/1.4 var(--serif)}
+.map-sheet .ms-sub{font-size:11px;color:var(--faint);margin:3px 0 10px}
+.map-opt{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-top:1px solid var(--line);font-size:15px;font-weight:600;outline:none}
+.map-opt:focus-visible{outline:2px solid var(--jade);outline-offset:-2px;border-radius:4px}
+.map-opt span{color:var(--faint);font-weight:400;font-size:11.5px}
+.map-cancel{width:100%;margin-top:12px;padding:14px;border-radius:12px;background:#f1ede1;font-size:14px;font-weight:600}
+.map-hint{font-size:10.5px;line-height:1.6;color:var(--faint);margin-top:10px;text-align:center}
+@media (prefers-reduced-motion:reduce){.map-sheet{transition:none}.map-mask{transition:none}}

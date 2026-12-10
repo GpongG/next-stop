@@ -2,7 +2,7 @@
   "name": "lushan-new-year",
   "version": "1.0.0",
   "private": true,
-  "description": "庐山 · 元旦 3 天：多页移动端攻略",
+  "description": "庐山 · 元旦 2 天：多页移动端攻略",
   "scripts": {
     "build": "node build.mjs",
     "serve": "python3 -m http.server 8000"
