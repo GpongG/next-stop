@@ -171,7 +171,7 @@ const infoBody = `<div class="wrap">
   <div class="page-head">
     <span class="eyebrow">实用 / INFO</span>
     <h1 class="page-title">预算、清单与订票</h1>
-    <p class="page-lead">按 2 人、山上 1 晚算。点按钮改人数和档位，合计会实时变；大交通不含在预算里。下面清单勾选状态只存在你的手机里。</p>
+    <p class="page-lead">按 2 人、山上 1 晚算。人数、住宿和往返火车票都能拖，合计实时变。下面清单勾选状态只存在你的手机里。</p>
   </div>
 
   <div class="calc" id="budget">
@@ -183,10 +183,17 @@ const infoBody = `<div class="wrap">
         <button type="button" data-step="1" aria-label="增加一人">+</button>
       </div>
     </div>
-    <div class="calc-opts" data-group="hotel" role="group" aria-label="住宿档位">
-      <button type="button" class="opt" data-val="220" aria-pressed="false">民宿 · 220</button>
-      <button type="button" class="opt" data-val="380" aria-pressed="true">舒适 · 380</button>
-      <button type="button" class="opt" data-val="600" aria-pressed="false">景观 · 600</button>
+    <div class="calc-slide">
+      <div class="cs-head"><span class="lb">住宿<small>每晚 1 间</small></span><output id="hotelOut">¥200</output></div>
+      <input type="range" id="hotelRange" min="50" max="500" step="10" value="200" aria-label="住宿每晚价格">
+    </div>
+    <div class="calc-slide">
+      <div class="cs-head"><span class="lb">大交通 · 去程<small>每人</small></span><output id="goOut">¥300</output></div>
+      <input type="range" id="goRange" min="0" max="600" step="10" value="300" aria-label="去程火车票，每人">
+    </div>
+    <div class="calc-slide">
+      <div class="cs-head"><span class="lb">大交通 · 返程<small>每人</small></span><output id="backOut">¥300</output></div>
+      <input type="range" id="backRange" min="0" max="600" step="10" value="300" aria-label="返程火车票，每人">
     </div>
     <div class="calc-opts" data-group="transport" role="group" aria-label="交通方式">
       <button type="button" class="opt" data-val="190" aria-pressed="true">索道 + 山上车 · 190</button>
@@ -198,17 +205,18 @@ const infoBody = `<div class="wrap">
     </div>
     <div class="total" aria-live="polite">
       <p class="cap">两天 1 晚 · 合计</p>
-      <p class="num"><span>¥</span><b id="totalOut">1,480</b></p>
-      <p class="pp">人均 <b id="perOut">¥740</b></p>
+      <p class="num"><span>¥</span><b id="totalOut">2,500</b></p>
+      <p class="pp">人均 <b id="perOut">¥1,250</b></p>
       <div class="lines">
         <div><span>门票</span><b id="bdTicket">¥320</b></div>
-        <div><span>交通</span><b id="bdTransport">¥380</b></div>
+        <div><span>大交通</span><b id="bdTravel">¥1,200</b></div>
+        <div><span>山上交通</span><b id="bdTransport">¥380</b></div>
         <div><span>缆车</span><b id="bdCable">¥0</b></div>
-        <div><span>住宿</span><b id="bdHotel">¥380</b></div>
+        <div><span>住宿</span><b id="bdHotel">¥200</b></div>
         <div><span>餐饮</span><b id="bdMeal">¥400</b></div>
       </div>
     </div>
-    <p class="hint">门票 160/人、住宿 1 晚、餐饮 100/人/天 × 2 天；不含往返火车票。</p>
+    <p class="hint">门票 160/人、住宿按间（1 晚）、餐饮 100/人/天 × 2 天；大交通 = 往返火车票，按每人拖。都是估算，以实际购票为准；拖动结果只存在你的手机里。</p>
   </div>
 
   ${checklist()}
@@ -230,7 +238,7 @@ const infoBody = `<div class="wrap">
 
 write('info.html', page({
   title: '实用 · 预算、清单与订票｜庐山元旦 2 天',
-  desc: '2 人庐山元旦预算：门票、索道、观光车、住宿、餐饮可点选调整；四组行前清单（含冬季装备）与安全、电话。',
+  desc: '2 人庐山元旦预算：人数、住宿、往返火车票滑块可调，门票、索道、观光车、餐饮实时合计；四组行前清单（含冬季装备）与安全、电话。',
   body: infoBody,
   back: 'index.html',
   backLabel: '返回行程总览',
@@ -257,7 +265,7 @@ write('404.html', page({
 /* ---------------- Service Worker ---------------- */
 const CORE = ['./', ...written.map(f => './' + f), './assets/app.css', './assets/app.js', './apple-touch-icon.png'];
 const sw = `/* 庐山 · 元旦 2 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v42';
+const CACHE = 'lushan-v44';
 const CORE = ${JSON.stringify(CORE, null, 2)};
 
 self.addEventListener('install', (e) => {

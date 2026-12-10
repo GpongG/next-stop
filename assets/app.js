@@ -165,12 +165,40 @@
 (function () {
   var calc = document.getElementById('budget');
   if (!calc) return;
-  var pax = 2, hotel = 380, transport = 190, cable = 0;
+  var KEY = 'lushan.trip.budget.v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function val(v, min, max, fallback) {
+    v = Number(v);
+    return isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : fallback;
+  }
+  var pax = val(saved.pax, 1, 6, 2);
+  var transport = val(saved.transport, 0, 1000, 190);
+  if (transport !== 190 && transport !== 90) transport = 190;
+  var cable = val(saved.cable, 0, 1000, 0);
+  if (cable !== 0 && cable !== 80) cable = 0;
+  var hotelR = document.getElementById('hotelRange');
+  var goR = document.getElementById('goRange');
+  var backR = document.getElementById('backRange');
   var paxOut = document.getElementById('paxOut');
   var totalOut = document.getElementById('totalOut');
   var perOut = document.getElementById('perOut');
+  var hotelOut = document.getElementById('hotelOut');
+  var goOut = document.getElementById('goOut');
+  var backOut = document.getElementById('backOut');
+  hotelR.value = val(saved.hotel, 50, 500, 200);
+  goR.value = val(saved.go, 0, 600, 300);
+  backR.value = val(saved.back, 0, 600, 300);
+  calc.querySelectorAll('.calc-opts').forEach(function (group) {
+    var g = group.dataset.group;
+    var v = g === 'transport' ? transport : g === 'cable' ? cable : null;
+    group.querySelectorAll('.opt').forEach(function (o) {
+      o.setAttribute('aria-pressed', Number(o.dataset.val) === v ? 'true' : 'false');
+    });
+  });
   var bd = {
     ticket: document.getElementById('bdTicket'),
+    travel: document.getElementById('bdTravel'),
     transport: document.getElementById('bdTransport'),
     cable: document.getElementById('bdCable'),
     hotel: document.getElementById('bdHotel'),
@@ -178,15 +206,22 @@
   };
   var fmt = function (n) { return '¥' + n.toLocaleString('zh-CN'); };
   function render() {
+    var hotel = Number(hotelR.value);
+    var travelUnit = Number(goR.value) + Number(backR.value);
     var rooms = Math.ceil(pax / 2);
     var ticket = 160 * pax;
+    var travel = travelUnit * pax;
     var trans = transport * pax;
     var cab = cable * pax;
     var stay = rooms * hotel;
     var meal = 100 * pax * 2;
-    var total = ticket + trans + cab + stay + meal;
+    var total = ticket + travel + trans + cab + stay + meal;
     paxOut.textContent = pax;
+    hotelOut.textContent = fmt(hotel);
+    goOut.textContent = fmt(Number(goR.value));
+    backOut.textContent = fmt(Number(backR.value));
     bd.ticket.textContent = fmt(ticket);
+    bd.travel.textContent = fmt(travel);
     bd.transport.textContent = fmt(trans);
     bd.cable.textContent = fmt(cab);
     bd.hotel.textContent = fmt(stay);
@@ -196,12 +231,25 @@
     calc.querySelectorAll('[data-step]').forEach(function (b) {
       b.disabled = (b.dataset.step === '-1' && pax <= 1) || (b.dataset.step === '1' && pax >= 6);
     });
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        pax: pax,
+        hotel: Number(hotelR.value),
+        go: Number(goR.value),
+        back: Number(backR.value),
+        transport: transport,
+        cable: cable
+      }));
+    } catch (e) {}
   }
   calc.querySelectorAll('[data-step]').forEach(function (b) {
     b.addEventListener('click', function () {
       pax = Math.min(6, Math.max(1, pax + Number(b.dataset.step)));
       render();
     });
+  });
+  [hotelR, goR, backR].forEach(function (r) {
+    r.addEventListener('input', render);
   });
   calc.querySelectorAll('.calc-opts').forEach(function (group) {
     var opts = group.querySelectorAll('.opt');
@@ -210,7 +258,6 @@
         opts.forEach(function (o) { o.setAttribute('aria-pressed', o === opt ? 'true' : 'false'); });
         var v = Number(opt.dataset.val);
         var g = group.dataset.group;
-        if (g === 'hotel') hotel = v;
         if (g === 'transport') transport = v;
         if (g === 'cable') cable = v;
         render();
