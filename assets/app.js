@@ -80,8 +80,13 @@
 /* 地图选择弹层 */
 (function () {
   var sheet = null, mask = null, lastFocus = null;
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isWeChat = /MicroMessenger/i.test(navigator.userAgent);
   function urlAmap(q, city) {
     return 'https://uri.amap.com/search?keyword=' + encodeURIComponent(q) + '&city=' + encodeURIComponent(city || '九江') + '&callnative=1';
+  }
+  function urlApple(q) {
+    return 'https://maps.apple.com/?q=' + encodeURIComponent(q);
   }
   function build() {
     mask = document.createElement('div');
@@ -124,7 +129,7 @@
     sheet.querySelector('#mapTitle').textContent = name;
     sheet.querySelector('[data-p="amap"]').href = urlAmap(q, city);
     sheet.querySelector('[data-p="baidu"]').href = 'https://map.baidu.com/search/' + encodeURIComponent(q);
-    sheet.querySelector('[data-p="apple"]').href = 'https://maps.apple.com/?q=' + encodeURIComponent(q);
+    sheet.querySelector('[data-p="apple"]').href = urlApple(q);
     document.body.style.overflow = 'hidden';
     void sheet.offsetHeight;
     sheet.classList.add('on');
@@ -139,7 +144,12 @@
     if (!a) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    open(a.getAttribute('data-name') || a.getAttribute('data-q'), a.getAttribute('data-q'), a.getAttribute('data-city'));
+    var q = a.getAttribute('data-q');
+    if (isIOS && !isWeChat) {
+      location.href = urlApple(q);
+      return;
+    }
+    open(a.getAttribute('data-name') || q, q, a.getAttribute('data-city'));
   });
 })();
 
