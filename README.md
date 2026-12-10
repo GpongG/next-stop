@@ -8,6 +8,8 @@
 
 ![首页](screenshots/home.jpg)
 
+![1/2 三档路线](screenshots/day-2.jpg)
+
 ## 页面结构
 
 ```
