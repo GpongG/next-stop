@@ -85,11 +85,7 @@ ul,ol{padding:0;list-style:none}
 .masthead h1{font:600 clamp(42px,13vw,58px)/1.05 var(--serif);letter-spacing:.1em;margin:12px 0 0 -.05em;text-shadow:0 2px 26px rgba(0,0,0,.3)}
 .mast-dates{font-size:12px;letter-spacing:.16em;color:#b9c9bf;margin-top:10px}
 .mast-quote{font:400 13px/1.7 var(--serif);color:#cfd8cf;margin-top:14px;padding-left:12px;border-left:1px solid rgba(240,232,214,.28);max-width:300px}
-.mast-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(240,232,214,.14);border:1px solid rgba(240,232,214,.14);border-radius:12px;overflow:hidden;margin-top:18px}
-.mast-facts div{background:rgba(8,20,16,.42);padding:9px 6px;text-align:center}
-.mast-facts b{display:block;font:600 13px/1.2 var(--sans);color:#f4efe2;font-variant-numeric:tabular-nums}
-.mast-facts span{display:block;font-size:9.5px;color:#9fb0a4;margin-top:3px;letter-spacing:.03em;white-space:nowrap}
-.mast-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(240,232,214,.14);border:1px solid rgba(240,232,214,.14);border-radius:12px;overflow:hidden;margin-top:9px}
+.mast-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(240,232,214,.14);border:1px solid rgba(240,232,214,.14);border-radius:12px;overflow:hidden;margin-top:18px}
 .mast-tools a{display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(8,20,16,.42);padding:11px 6px 10px;color:#f4efe2}
 .mast-tools svg{width:18px;height:18px;stroke:#e8c9a6;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .mast-tools span{font-size:12px;font-weight:600;letter-spacing:.1em;line-height:1}
@@ -111,7 +107,9 @@ ul,ol{padding:0;list-style:none}
 /* 两种状态内边距一致：动画过程中文本可用宽度不变，避免长段落重新折行 */
 .tl li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 40px 11px 13px;box-shadow:var(--shadow)}
 .tl li.hi{border-color:rgba(169,90,36,.36)}
-.tl time{display:inline-block;font:700 11px/1 var(--sans);color:var(--jade);background:var(--jade-bg);border-radius:6px;padding:4px 7px;letter-spacing:.08em;font-variant-numeric:tabular-nums;margin-bottom:7px}
+/* 头部用列 flex 排版：角标不参与行内基线，展开/折叠顶部位置一致 */
+.tl-head{display:flex;flex-direction:column}
+.tl time{display:inline-block;align-self:flex-start;font:700 11px/1 var(--sans);color:var(--jade);background:var(--jade-bg);border-radius:6px;padding:4px 7px;letter-spacing:.08em;font-variant-numeric:tabular-nums;margin-bottom:7px}
 .tl li.hi time{color:var(--sun);background:var(--sun-bg)}
 .tl .tt{font-size:15px;font-weight:600;display:block;line-height:1.45}
 .tl p{font-size:13px;line-height:1.68;color:var(--muted);margin-top:3px}
@@ -122,17 +120,17 @@ ul,ol{padding:0;list-style:none}
 .tl li{position:relative}
 .tl-fold{position:absolute;top:8px;right:8px;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--faint);font-size:0}
 .tl-fold[hidden]{display:none}
-.tl-fold::before{content:"▾";font-size:11px;line-height:1;transition:transform .18s ease}
-.tl li.collapsed .tl-fold::before{transform:rotate(-90deg)}
+.tl-fold::before{content:"›";font-size:15px;line-height:1;transition:transform .18s ease}
+.tl li:not(.collapsed) .tl-fold::before{transform:rotate(90deg)}
 .tl li.collapsed{box-shadow:none}
-.tl li.collapsed .tl-head{display:flex;align-items:center;gap:8px;min-width:0}
-.tl li.collapsed time{margin-bottom:0;flex:0 0 auto}
+.tl li.collapsed .tl-head{display:flex;flex-direction:row;align-items:center;gap:8px;min-width:0}
+.tl li.collapsed time{margin-bottom:0;flex:0 0 auto;align-self:center}
 .tl li.collapsed .tt{min-width:0;font-size:13.5px;font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
-/* 只对卡片高度做动画；文字、内边距即时切换，避免长文本重新折行 */
-.tl-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s cubic-bezier(.4,0,.2,1)}
-.tl-body-in{overflow:hidden;min-height:0;visibility:visible;transition:visibility 0s linear}
-.tl li.collapsed .tl-body{grid-template-rows:0fr;transition:grid-template-rows .22s cubic-bezier(.4,0,.2,1)}
-.tl li.collapsed .tl-body-in{visibility:hidden;transition:visibility 0s linear .22s}
+/* 高度动画用 max-height：iOS 15 不能插值 0fr/1fr；200px 是高于最高卡片的封顶值；开合同一条 .3s */
+.tl-body{max-height:200px;overflow:hidden;transition:max-height .3s cubic-bezier(.4,0,.2,1)}
+.tl-body-in{visibility:visible;transition:visibility 0s linear}
+.tl li.collapsed .tl-body{max-height:0}
+.tl li.collapsed .tl-body-in{visibility:hidden;transition:visibility 0s linear .3s}
 .tl.snap,.tl.snap *{transition:none!important}
 @media (prefers-reduced-motion: reduce){.tl-body,.tl-body-in,.tl-fold::before{transition:none}}
 .tl .tl-now{display:flex;align-items:center;gap:8px;background:none;border:0;border-radius:0;box-shadow:none;padding:1px 2px;font:600 10.5px/1.4 var(--sans);color:var(--sun);letter-spacing:.08em}
@@ -227,8 +225,6 @@ ul,ol{padding:0;list-style:none}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
 @media (max-width:359px){
-  .mast-facts b{font-size:12px}
-  .mast-facts span{font-size:9px}
   .info-grid,.grid2{grid-template-columns:1fr}
 }
 

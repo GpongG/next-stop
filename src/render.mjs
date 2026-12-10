@@ -33,9 +33,9 @@ const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 </svg>`;
 
 const TOOLS = [
-  { href: 'transport.html', label: '交通', sub: '索道 · 57 路', path: '<rect x="4" y="4" width="16" height="12" rx="2.5"/><path d="M4 10h16M8 20l1.5-4M16 20l-1.5-4"/>' },
   { href: 'backup.html', label: '应急', sub: '停运 · 封山', path: '<path d="M12 3l9 17H3z"/><path d="M12 9v5M12 17v.5"/>' },
-  { href: 'info.html', label: '实用', sub: '预算 · 清单', path: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>' }
+  { href: 'info.html', label: '实用', sub: '预算 · 清单', path: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>' },
+  { href: 'spots.html', label: '景点', sub: '8 个 · 索引', path: '<path d="M3 19.5L9 8l4.5 7.5L16 12l5 7.5z"/><path d="M12.5 5.5h.01"/>' }
 ];
 
 function toolEntries() {
@@ -113,7 +113,7 @@ export function timeline(d, iso) {
   return `<ol class="tl" data-date="${iso || d.iso}">${d.items.map(it => {
     const title = it.maps ? mlinkSegs(it.title, it.maps) : it.map ? mlink(it.title, it.map) : it.title;
     return `
-  <li${it.hi ? ' class="hi"' : ''} data-time="${it.time}">
+  <li${it.hi ? ' class="hi"' : ''}${it.date ? ` data-date="${it.date}"` : ''} data-time="${it.time}">
     <div class="tl-head"><time>${it.time}</time><span class="tt">${title}</span></div>
     <div class="tl-body">
       <div class="tl-body-in">
@@ -161,12 +161,6 @@ export function masthead() {
     <h1>庐山</h1>
     <p class="mast-dates">${TRIP.dates} · 山上住 1 晚</p>
     <p class="mast-quote">不识庐山真面目，只缘身在此山中。</p>
-    <div class="mast-facts">
-      <div><b>1 晚</b><span>牯岭镇</span></div>
-      <div><b>07:11</b><span>1/2 日出</span></div>
-      <div><b>7 分钟</b><span>索道上山</span></div>
-      <div><b>160 元</b><span>通票 · 7 日</span></div>
-    </div>
     ${toolEntries()}
   </div>
 </header>`;

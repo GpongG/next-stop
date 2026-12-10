@@ -219,7 +219,7 @@
 
   function parse(dateStr, timeStr) {
     var d = dateStr.split('-'), t = timeStr.split(':');
-    return new Date(+d[0], +d[1] - 1, +d[2], +t[0], +t[1], 0).getTime();
+    return new Date(+d[0], +d[1] - 1, +d[2], parseInt(t[0], 10), parseInt(t[1], 10), 0).getTime();
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -227,13 +227,13 @@
     tl.classList.add('snap');
     var date = tl.getAttribute('data-date');
     var rows = Array.prototype.slice.call(tl.querySelectorAll('li[data-time]')).map(function (el) {
-      return { el: el, t: parse(date, el.getAttribute('data-time')), btn: el.querySelector('.tl-fold') };
+      return { el: el, t: parse(el.getAttribute('data-date') || date, el.getAttribute('data-time')), btn: el.querySelector('.tl-fold') };
     });
     var nowLi = document.createElement('li');
     nowLi.className = 'tl-now';
     nowLi.setAttribute('aria-hidden', 'true');
     rows.forEach(function (r) { r.btn.hidden = false; });
-    return { tl: tl, date: date, rows: rows, nowLi: nowLi, pick: null };
+    return { tl: tl, alt: !!tl.closest('.routes'), date: date, rows: rows, nowLi: nowLi, pick: null };
   });
 
   function nearest(m, t) {
@@ -245,6 +245,14 @@
     return best;
   }
 
+  /* 「现在」分隔线：行程当天只显示时间，其他日子补日期 */
+  function nowLabel(now, date) {
+    var sameDay = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) === date;
+    return sameDay
+      ? '现在 · ' + pad(now.getHours()) + ':' + pad(now.getMinutes())
+      : '现在 · ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+  }
+
   function render(m, now) {
     var t = now.getTime();
     var open = m.pick === null ? nearest(m, t) : m.pick;
@@ -254,18 +262,34 @@
       r.btn.setAttribute('aria-expanded', on ? 'true' : 'false');
     });
 
-    /* 「现在」分隔线只在行程当天出现 */
-    var sameDay = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) === m.date;
-    if (sameDay) {
-      m.nowLi.textContent = '现在 · ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
-      var idx = 0;
+    if (!m.alt) return;
+    m.nowLi.textContent = nowLabel(now, m.date);
+    var idx = 0;
+    while (idx < m.rows.length && m.rows[idx].t <= t) idx++;
+    var anchor = m.rows[idx] ? m.rows[idx].el : null;
+    if (anchor) m.tl.insertBefore(m.nowLi, anchor);
+    else m.tl.appendChild(m.nowLi);
+  }
+
+  /* 同一页的顺序时间轴（如交通页去程/返程）共用一条「现在」分隔线 */
+  var flow = models.filter(function (m) { return !m.alt; });
+  function flowDivider(now) {
+    if (!flow.length) return;
+    var t = now.getTime();
+    var host = null, anchor = null;
+    for (var i = 0; i < flow.length; i++) {
+      var m = flow[i], idx = 0;
       while (idx < m.rows.length && m.rows[idx].t <= t) idx++;
-      var anchor = m.rows[idx] ? m.rows[idx].el : null;
-      if (anchor) m.tl.insertBefore(m.nowLi, anchor);
-      else m.tl.appendChild(m.nowLi);
-    } else if (m.nowLi.parentNode) {
-      m.nowLi.parentNode.removeChild(m.nowLi);
+      if (idx < m.rows.length) { host = m; anchor = m.rows[idx].el; break; }
+      if (i === flow.length - 1) { host = m; anchor = null; }
     }
+    if (!host) return;
+    flow.forEach(function (m) {
+      if (m !== host && m.nowLi.parentNode) m.nowLi.parentNode.removeChild(m.nowLi);
+    });
+    host.nowLi.textContent = nowLabel(now, host.date);
+    if (anchor) host.tl.insertBefore(host.nowLi, anchor);
+    else host.tl.appendChild(host.nowLi);
   }
 
   models.forEach(function (m) {
@@ -287,6 +311,7 @@
   function tick() {
     var now = new Date();
     models.forEach(function (m) { render(m, now); });
+    flowDivider(now);
   }
   tick();
   /* 首屏折叠不做动画：强制回流后再打开过渡 */

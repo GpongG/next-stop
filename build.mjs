@@ -3,6 +3,7 @@ import { DAYS, SPOTS, TRIP, CHECKLIST } from './src/data.mjs';
 import { page, masthead, dayCard, timeline, spotRow, crumbs, checklist, routes, mlink, linkify, mlinkSegs } from './src/render.mjs';
 
 fs.rmSync('day-3.html', { force: true });
+fs.rmSync('transport.html', { force: true });
 const written = [];
 function write(file, html) {
   fs.writeFileSync(file, html);
@@ -12,7 +13,7 @@ function write(file, html) {
 /* ---------------- 首页 ---------------- */
 const homeBody = `${masthead()}
 <div class="wrap">
-  <div class="sec-head"><h2>两天怎么走</h2><a href="spots.html">景点索引</a></div>
+  <div class="sec-head"><h2>两天怎么走</h2></div>
   ${DAYS.map(dayCard).join('\n  ')}
 
   <div class="sec-head"><h2>出门前四件事</h2></div>
@@ -41,7 +42,7 @@ function dayPage(d) {
     <div class="chips">${d.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
   </div>
 
-  <div class="sec-head"><h2>${d.routes ? '选一条走' : '时间轴'}</h2><span class="small muted">${d.routes ? '点标签切换，15:30 前到庐山站' : '点「看详情」查单个景点'}</span></div>
+  <div class="sec-head"><h2>${d.routes ? '选一条走' : '时间轴'}</h2></div>
   ${d.routes ? routes(d) : timeline(d)}
 
   <p class="note" style="margin-top:18px">${d.note}</p>
@@ -125,63 +126,6 @@ SPOTS.forEach((s, i) => {
   }));
 });
 
-/* ---------------- 交通 ---------------- */
-const transportBody = `<div class="wrap">
-  <div class="page-head">
-    <span class="eyebrow">交通 / TRANSPORT</span>
-    <h1 class="page-title">每一段怎么接</h1>
-    <p class="page-lead">去程深圳东卧铺过夜，回程 ${mlink('庐山站', '庐山站')} 17:19 到 ${mlink('光明城', '光明城站')}。山上只靠<b>索道 + 观光车</b>，末班时间要记牢。</p>
-  </div>
-
-  <div class="sub-h">去程 · 12/31 → 1/1</div>
-  <ol class="steps">
-    <li><b>19:58 ${mlink('深圳东', '深圳东站')} 上车</b><p>卧铺过夜。带耳塞、保温杯、充电宝，睡前把 1 月 1 日门票预约和酒店地址核对一遍。</p><span class="cost">11 小时 26 分</span></li>
-    <li><b>07:24 到 ${mlink('九江站', '九江站')}</b><p>出站先吃早饭：炒粉、萝卜饼、瓦罐汤。</p></li>
-    <li><b>07:50 去 ${mlink('索道下站', '索道下站')}</b><p>带行李建议打车，约 40 分钟、60–80 元；想省钱坐 57 路（08:00 一班），3 元、约 1 小时。</p><span class="cost">打车 60–80 / 公交 3 元</span></li>
-    <li><b>08:40 索道上山</b><p>7 分钟到牯岭，往返 120 元。元旦首日可能排队 30 分钟。</p><span class="cost">往返 120 元</span></li>
-    <li><b>09:10 ${mlink('牯岭镇', '牯岭镇')}</b><p>先去酒店寄存行李，入住一般 14:00 后。</p></li>
-  </ol>
-
-  <div class="sub-h">返程 · 1/2</div>
-  <ol class="steps">
-    <li><b>13:40 前索道下山</b><p>Day 2 三条路线都按这个点倒排；索道停运就走北门观光车，再提前 45 分钟。</p></li>
-    <li><b>14:10 打车去 ${mlink('庐山站', '庐山站')}</b><p>索道下站出发约 25 分钟，雪天多留 15 分钟。</p><span class="cost">60–80 元</span></li>
-    <li><b>15:30 前到站</b><p>17:19 发车，留 1 小时 49 分缓冲。</p></li>
-    <li><b>17:19 ${mlink('庐山站', '庐山站')} → ${mlink('光明城', '光明城站')} 22:03</b><p>4 小时 44 分，以最终出票为准。</p><span class="cost">22:03 到光明城</span></li>
-  </ol>
-  <p class="note" style="margin-top:10px"><b>返程日没有第二班：</b>14:40 还没到索道站，就放弃最后一个点直接下山。</p>
-
-  <div class="sub-h">索道</div>
-  <dl class="meta-grid">
-    <div><dt>冬季运营</dt><dd>7:30–18:30</dd></div>
-    <div><dt>票价</dt><dd>往返 120 / 上 75 / 下 65</dd></div>
-    <div><dt>时长</dt><dd>约 7 分钟</dd></div>
-    <div><dt>年检</dt><dd>近四年都在 5–6 月</dd></div>
-  </dl>
-  <p class="note" style="margin-top:10px">年检之外，<b>大风、冻雨</b>也会临时停运。出发前一晚打 400-900-6162 确认，停运时改北门/南门观光车。</p>
-
-  <div class="sub-h">观光车</div>
-  <p class="small muted">山上 70 元 / 含上下山 90 元，7 天内不限次。旺季 7:30–19:00，淡季 7:30–18:00。</p>
-  <div class="line-list" style="margin-top:10px">
-    <div class="line-row"><b>西线</b><p class="small muted">会议中心 → 正街 → 花径 → 仙人洞 → 大天池 → 电站大坝</p></div>
-    <div class="line-row"><b>东线</b><p class="small muted">运管所 → 美庐 → 会议旧址 → 芦林大桥 → 含鄱口 → 植物园 → 五老峰 → 三叠泉</p></div>
-  </div>
-  <p class="note" style="margin-top:10px">末班车 18:00（淡季）。看日落别贪晚，错过只能走回镇上。</p>
-
-  <div class="sub-h">57 路</div>
-  <p class="small muted">九江火车站外广场 → 庐山交通索道下站，06:40–17:20，40 分钟一班，3 元，约 1 小时。07:24 到站赶不上 07:20 那班，下一班 08:00。</p>
-
-</div>`;
-
-write('transport.html', page({
-  title: '交通 · 深圳东到九江、索道与 17:19 返程｜庐山元旦 2 天',
-  desc: '深圳东 19:58 到九江 07:24，九江站到索道下站方案，索道与观光车时间，1/2 17:19 庐山到光明城 22:03。',
-  body: transportBody,
-  back: 'index.html',
-  backLabel: '返回行程总览',
-  barTitle: '交通'
-}));
-
 /* ---------------- 应急 ---------------- */
 const backupBody = `<div class="wrap">
   <div class="page-head">
@@ -201,6 +145,19 @@ const backupBody = `<div class="wrap">
   <div class="state"><span class="k ok">A</span><div><b>索道正常</b><p>按 Day 2 三条路线走，15:30 前到庐山站。元旦首日排队约 30 分钟，8:15 前到。</p></div></div>
   <div class="state"><span class="k warn">B</span><div><b>索道停 · 公路通</b><p>改北门或南门坐观光车，90 元含上下山，单程约 45 分钟。当天再提前 1 小时下山，13:00 前上观光车。</p></div></div>
   <div class="state"><span class="k bad">C</span><div><b>索道停 · 公路管制</b><p>1/1 上不了山：先走山下线（${mlink('东林寺', '东林寺')} + ${mlink('白鹿洞', '白鹿洞书院')} + ${mlink('秀峰', '秀峰')}），住九江或温泉镇。1/2 早上 7:30 若恢复，上山只走含鄱口 + 五老峰，14:00 前下山；仍不通就直接山下 → 庐山站。</p></div></div>
+
+  <div class="sub-h">山上交通速查</div>
+  <dl class="meta-grid">
+    <div><dt>索道运营</dt><dd>冬季 7:30–18:30</dd></div>
+    <div><dt>索道票价</dt><dd>往返 120 / 上 75 / 下 65</dd></div>
+    <div><dt>观光车</dt><dd>山上 70 / 含上下山 90</dd></div>
+    <div><dt>年检</dt><dd>近四年都在 5–6 月</dd></div>
+  </dl>
+  <div class="line-list" style="margin-top:10px">
+    <div class="line-row"><b>西线</b><p class="small muted">会议中心 → 正街 → 花径 → 仙人洞 → 大天池 → 电站大坝</p></div>
+    <div class="line-row"><b>东线</b><p class="small muted">运管所 → 美庐 → 会议旧址 → 芦林大桥 → 含鄱口 → 植物园 → 五老峰 → 三叠泉</p></div>
+  </div>
+  <p class="small muted" style="margin-top:10px">观光车 7 天内不限次；旺季 7:30–19:00，淡季 7:30–18:00，末班后只能走回镇上。57 路：九江站外广场 → 索道下站，06:40–17:20，40 分钟一班，3 元，约 1 小时。</p>
 
   <div class="sub-h">封了去哪</div>
   <div class="alt-row"><b>${mlink('五老峰', '五老峰')}</b><span class="tag">封闭</span><p>${mlink('植物园', '植物园')} 1 小时 → ${mlink('芦林湖', '芦林湖')} + ${mlink('博物馆', '博物馆')} 1 小时 → ${mlink('美庐', '美庐')} 40 分钟，东线观光车一线串完。</p></div>
@@ -346,7 +303,7 @@ write('404.html', page({
 /* ---------------- Service Worker ---------------- */
 const CORE = ['./', ...written.map(f => './' + f), './assets/app.css', './assets/app.js', './apple-touch-icon.png'];
 const sw = `/* 庐山 · 元旦 2 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v24';
+const CACHE = 'lushan-v37';
 const CORE = ${JSON.stringify(CORE, null, 2)};
 
 self.addEventListener('install', (e) => {
