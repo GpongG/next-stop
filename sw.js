@@ -1,5 +1,5 @@
 /* 庐山 · 元旦 2 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v44';
+const CACHE = 'lushan-v46';
 const CORE = [
   "./",
   "./index.html",
@@ -15,7 +15,8 @@ const CORE = [
   "./spot-meilu.html",
   "./spot-donglin.html",
   "./backup.html",
-  "./info.html",
+  "./budget.html",
+  "./checklist.html",
   "./404.html",
   "./assets/app.css",
   "./assets/app.js",

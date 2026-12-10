@@ -4,6 +4,7 @@ import { page, masthead, dayCard, timeline, spotRow, crumbs, checklist, routes, 
 
 fs.rmSync('day-3.html', { force: true });
 fs.rmSync('transport.html', { force: true });
+fs.rmSync('info.html', { force: true });
 const written = [];
 function write(file, html) {
   fs.writeFileSync(file, html);
@@ -166,12 +167,12 @@ write('backup.html', page({
   barTitle: '应急'
 }));
 
-/* ---------------- 实用 ---------------- */
-const infoBody = `<div class="wrap">
+/* ---------------- 预算 ---------------- */
+const budgetBody = `<div class="wrap">
   <div class="page-head">
-    <span class="eyebrow">实用 / INFO</span>
-    <h1 class="page-title">预算、清单与订票</h1>
-    <p class="page-lead">按 2 人、山上 1 晚算。人数、住宿和往返火车票都能拖，合计实时变。下面清单勾选状态只存在你的手机里。</p>
+    <span class="eyebrow">预算 / BUDGET</span>
+    <h1 class="page-title">两个人要花多少</h1>
+    <p class="page-lead">按 2 人、山上 1 晚算。人数、住宿和往返火车票都能拖，合计实时变。</p>
   </div>
 
   <div class="calc" id="budget">
@@ -219,30 +220,35 @@ const infoBody = `<div class="wrap">
     <p class="hint">门票 160/人、住宿按间（1 晚）、餐饮 100/人/天 × 2 天；大交通 = 往返火车票，按每人拖。都是估算，以实际购票为准；拖动结果只存在你的手机里。</p>
   </div>
 
-  ${checklist()}
-
-  <div class="sub-h">安全五条</div>
-  <ul class="gl-list">
-    <li>走路不观景，观景不走路；结冰用「企鹅步」。</li>
-    <li>避开屋檐冰凌下方，别靠崖边太近。</li>
-    <li>每 40–60 分钟进室内回暖，补充热水和能量。</li>
-    <li>山上比山下低 8–10℃，看日出体感接近深秋。</li>
-    <li>索道、观光车末班时间记牢，别贪最后一班。</li>
-  </ul>
-
-  <div class="sub-h">电话与来源</div>
-  <p class="small muted">景区咨询 <a href="tel:4009006162" style="color:var(--jade);text-decoration:underline">400-900-6162</a>。票价、索道与封山状态以当天公告为准。</p>
-  <p class="small muted" style="margin-top:6px">来源：庐山市人民政府《庐山 A 级旅游景区简介》、庐山风景区线上实名预约通告、九江市文旅局《庐山追雪行动指南》、庐山交通索道检修公告；车次参考 12306。</p>
-
 </div>`;
 
-write('info.html', page({
-  title: '实用 · 预算、清单与订票｜庐山元旦 2 天',
-  desc: '2 人庐山元旦预算：人数、住宿、往返火车票滑块可调，门票、索道、观光车、餐饮实时合计；四组行前清单（含冬季装备）与安全、电话。',
-  body: infoBody,
+write('budget.html', page({
+  title: '预算 · 两个人要花多少｜庐山元旦 2 天',
+  desc: '2 人庐山元旦预算：人数、住宿、往返火车票滑块可调，门票、索道、观光车、餐饮实时合计。',
+  body: budgetBody,
   back: 'index.html',
   backLabel: '返回行程总览',
-  barTitle: '实用信息'
+  barTitle: '预算'
+}));
+
+/* ---------------- 清单 ---------------- */
+const checklistBody = `<div class="wrap">
+  <div class="page-head">
+    <span class="eyebrow">清单 / CHECKLIST</span>
+    <h1 class="page-title">出发前要办的事</h1>
+    <p class="page-lead">四组：现在要办、证件随身、冬季装备、出发前确认。勾选状态只存在你的手机里。</p>
+  </div>
+
+  ${checklist()}
+</div>`;
+
+write('checklist.html', page({
+  title: '清单 · 行前要办与冬季装备｜庐山元旦 2 天',
+  desc: '四组行前清单：现在要办、证件随身、冬季装备、出发前确认，勾选只存在你的手机里。',
+  body: checklistBody,
+  back: 'index.html',
+  backLabel: '返回行程总览',
+  barTitle: '清单'
 }));
 
 /* ---------------- 404 ---------------- */
@@ -265,7 +271,7 @@ write('404.html', page({
 /* ---------------- Service Worker ---------------- */
 const CORE = ['./', ...written.map(f => './' + f), './assets/app.css', './assets/app.js', './apple-touch-icon.png'];
 const sw = `/* 庐山 · 元旦 2 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v44';
+const CACHE = 'lushan-v46';
 const CORE = ${JSON.stringify(CORE, null, 2)};
 
 self.addEventListener('install', (e) => {

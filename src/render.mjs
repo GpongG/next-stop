@@ -34,7 +34,8 @@ const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 
 const TOOLS = [
   { href: 'backup.html', label: '应急', sub: '停运 · 封山', path: '<path d="M12 3l9 17H3z"/><path d="M12 9v5M12 17v.5"/>' },
-  { href: 'info.html', label: '实用', sub: '预算 · 清单', path: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>' },
+  { href: 'budget.html', label: '预算', sub: '花多少钱', path: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/>' },
+  { href: 'checklist.html', label: '清单', sub: '要办 · 装备', path: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>' },
   { href: 'spots.html', label: '景点', sub: '8 个 · 索引', path: '<path d="M3 19.5L9 8l4.5 7.5L16 12l5 7.5z"/><path d="M12.5 5.5h.01"/>' }
 ];
 
@@ -62,7 +63,7 @@ export function foot() {
   <h3>${TRIP.name}</h3>
   <p>信息更新于 ${TRIP.updated}。票价、索道与封山状态以景区当天公告为准。</p>
   <a class="tel" href="tel:4009006162">景区咨询 400-900-6162</a>
-  <div class="legal">本页为旅行者整理的攻略，非景区官方站点；资料来源见<a href="info.html">实用页</a>。</div>
+  <div class="legal">本页为旅行者整理的攻略，非景区官方站点。</div>
 </div></footer>`;
 }
 

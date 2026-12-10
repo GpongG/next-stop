@@ -77,16 +77,17 @@ ul,ol{padding:0;list-style:none}
 
 /* ---------- 首页封面 ---------- */
 .masthead{position:relative;overflow:hidden;background:#0b1a15;color:#f4efe2;padding:env(safe-area-inset-top,0px) 0 22px}
-.mast-art{position:absolute;inset:0;z-index:0}
+/* 四边定位不用 inset 简写：iOS 14.0 及以下不支持，封面层会缩成默认 300×228 不铺满 */
+.mast-art{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0}
 .mast-art svg{width:100%;height:100%}
-.masthead::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,20,16,.45) 0%,rgba(8,20,16,.05) 40%,rgba(8,20,16,.55) 80%,#0b1a15 100%)}
+.masthead::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;background:linear-gradient(180deg,rgba(8,20,16,.45) 0%,rgba(8,20,16,.05) 40%,rgba(8,20,16,.55) 80%,#0b1a15 100%)}
 .mast-inner{position:relative;z-index:2;padding:22px 20px 0;max-width:620px;margin:0 auto}
 .mast-kicker{font-size:10.5px;letter-spacing:.2em;color:#e8c9a6;display:flex;align-items:center;gap:8px}
 .mast-kicker::before{content:"";width:5px;height:5px;border-radius:50%;background:#e08a53;box-shadow:0 0 0 3px rgba(224,138,83,.2)}
 .masthead h1{font:600 clamp(42px,13vw,58px)/1.05 var(--serif);letter-spacing:.1em;margin:12px 0 0 -.05em;text-shadow:0 2px 26px rgba(0,0,0,.3)}
 .mast-dates{font-size:12px;letter-spacing:.16em;color:#b9c9bf;margin-top:10px}
 .mast-quote{font:400 13px/1.7 var(--serif);color:#cfd8cf;margin-top:14px;padding-left:12px;border-left:1px solid rgba(240,232,214,.28);max-width:300px}
-.mast-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(240,232,214,.14);border:1px solid rgba(240,232,214,.14);border-radius:12px;overflow:hidden;margin-top:18px}
+.mast-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(240,232,214,.14);border:1px solid rgba(240,232,214,.14);border-radius:12px;overflow:hidden;margin-top:18px}
 .mast-tools a{display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(8,20,16,.42);padding:11px 6px 10px;color:#f4efe2}
 .mast-tools svg{width:18px;height:18px;stroke:#e8c9a6;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .mast-tools span{font-size:12px;font-weight:600;letter-spacing:.1em;line-height:1}
@@ -225,7 +226,8 @@ ul,ol{padding:0;list-style:none}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
 @media (max-width:359px){
-  .info-grid,.grid2{grid-template-columns:1fr}
+  .mast-tools small{font-size:8px}
+  .grid2{grid-template-columns:1fr}
 }
 
 /* ---------- 补充：首页顶行 / 面包屑 ---------- */
@@ -286,7 +288,7 @@ ul,ol{padding:0;list-style:none}
 
 /* ---------- 地图链接 / 弹层 ---------- */
 .mlink{color:inherit;text-decoration:none;border-bottom:1px dashed rgba(47,107,87,.45);padding-bottom:1px}
-.map-mask{position:fixed;inset:0;z-index:90;background:rgba(8,20,16,.46);opacity:0;transition:opacity .2s}
+.map-mask{position:fixed;top:0;right:0;bottom:0;left:0;z-index:90;background:rgba(8,20,16,.46);opacity:0;transition:opacity .2s}
 .map-mask.on{opacity:1}
 .map-sheet{position:fixed;left:0;right:0;bottom:0;z-index:91;background:var(--card);border-radius:20px 20px 0 0;padding:18px 20px calc(18px + var(--safe-b));max-width:620px;margin:0 auto;transform:translateY(100%);transition:transform .24s ease}
 .map-sheet.on{transform:none}
