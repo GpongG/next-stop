@@ -8,7 +8,7 @@ export function amapUrl(q, city) {
 
 export function mlink(text, key) {
   const m = MAP[key] || { q: key || text, city: '九江' };
-  return `<a class="mlink" href="${amapUrl(m.q, m.city)}" target="_blank" rel="noopener" data-map data-q="${m.q}" data-city="${m.city}" data-name="${text}" aria-haspopup="dialog" aria-label="地图：${text}">${text}<span class="mi" aria-hidden="true">↗</span></a>`;
+  return `<a class="mlink" href="${amapUrl(m.q, m.city)}" target="_blank" rel="noopener" data-map data-q="${m.q}" data-city="${m.city}" data-name="${text}" aria-haspopup="dialog" aria-label="地图：${text}">${text}</a>`;
 }
 
 /* 文案里的 [[地名]] → 地图链接；地名需在 MAP 中 */
