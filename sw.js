@@ -1,5 +1,5 @@
 /* 庐山 · 元旦 2 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v15';
+const CACHE = 'lushan-v24';
 const CORE = [
   "./",
   "./index.html",

@@ -32,26 +32,22 @@ const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10 4 4 8 4 15a5 5 0 0 0 5 5c7 0 11-6 11-16z"/><path d="M4 20L15 9"/></symbol>
 </svg>`;
 
-const TABS = [
-  { id: 'plan', href: 'index.html', label: '行程', path: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>' },
-  { id: 'transport', href: 'transport.html', label: '交通', path: '<rect x="4" y="4" width="16" height="12" rx="2.5"/><path d="M4 10h16M8 20l1.5-4M16 20l-1.5-4"/>' },
-  { id: 'backup', href: 'backup.html', label: '应急', path: '<path d="M12 3l9 17H3z"/><path d="M12 9v5M12 17v.5"/>' },
-  { id: 'info', href: 'info.html', label: '实用', path: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>' }
+const TOOLS = [
+  { href: 'transport.html', label: '交通', sub: '索道 · 57 路', path: '<rect x="4" y="4" width="16" height="12" rx="2.5"/><path d="M4 10h16M8 20l1.5-4M16 20l-1.5-4"/>' },
+  { href: 'backup.html', label: '应急', sub: '停运 · 封山', path: '<path d="M12 3l9 17H3z"/><path d="M12 9v5M12 17v.5"/>' },
+  { href: 'info.html', label: '实用', sub: '预算 · 清单', path: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>' }
 ];
 
-export function tabbar(active) {
-  return `<nav class="tabbar" aria-label="主导航">${TABS.map(t => `
-  <a class="tab" href="${t.href}"${t.id === active ? ' aria-current="page"' : ''}>
-    <svg viewBox="0 0 24 24" aria-hidden="true">${t.path}</svg><span>${t.label}</span>
-  </a>`).join('')}
-</nav>`;
+function toolEntries() {
+  return `<nav class="mast-tools" aria-label="工具入口">${TOOLS.map(t => `
+    <a href="${t.href}"><svg viewBox="0 0 24 24" aria-hidden="true">${t.path}</svg><span>${t.label}</span><small>${t.sub}</small></a>`).join('')}
+  </nav>`;
 }
 
 export function topbar({ back, title, backLabel = '返回' }) {
   return `<header class="topbar">
   <a class="back" href="${back}" aria-label="${backLabel}">←</a>
   <span class="topbar-title">${title}</span>
-  <a class="status" href="backup.html">状态</a>
 </header>`;
 }
 
@@ -72,7 +68,7 @@ export function foot() {
 
 export function sprite() { return SPRITE; }
 
-export function page({ title, desc, active, body, footer = false, back, barTitle, backLabel }) {
+export function page({ title, desc, body, footer = false, back, barTitle, backLabel }) {
   const bar = back ? topbar({ back, title: barTitle, backLabel }) : '';
   return `<!doctype html>
 <html lang="zh-CN">
@@ -91,12 +87,11 @@ export function page({ title, desc, active, body, footer = false, back, barTitle
 <meta property="og:locale" content="zh_CN">
 <link rel="stylesheet" href="assets/app.css">
 </head>
-<body data-tab="${active}">
+<body>
 <a class="skip" href="#main">跳到正文</a>
 ${bar}
 <main id="main">${body}</main>
 ${footer ? foot() : ''}
-${tabbar(active)}
 ${sprite()}
 <noscript><style>.seg{display:none}.route[hidden]{display:block}</style></noscript>
 <script src="assets/app.js" defer></script>
@@ -114,16 +109,20 @@ export function dayCard(d) {
 </a>`;
 }
 
-export function timeline(d) {
-  return `<ol class="tl">${d.items.map(it => {
+export function timeline(d, iso) {
+  return `<ol class="tl" data-date="${iso || d.iso}">${d.items.map(it => {
     const title = it.maps ? mlinkSegs(it.title, it.maps) : it.map ? mlink(it.title, it.map) : it.title;
     return `
-  <li${it.hi ? ' class="hi"' : ''}>
-    <time>${it.time}</time>
-    <span class="tt">${title}</span>
-    <p>${linkify(it.text)}</p>
-    ${it.cost ? `<span class="cost">${it.cost}</span>` : ''}
-    ${it.spot ? `<a class="go" href="spot-${it.spot}.html">看详情</a>` : ''}
+  <li${it.hi ? ' class="hi"' : ''} data-time="${it.time}">
+    <div class="tl-head"><time>${it.time}</time><span class="tt">${title}</span></div>
+    <div class="tl-body">
+      <div class="tl-body-in">
+        <p>${linkify(it.text)}</p>
+        ${it.cost ? `<span class="cost">${it.cost}</span>` : ''}
+        ${it.spot ? `<a class="go" href="spot-${it.spot}.html">看详情</a>` : ''}
+      </div>
+    </div>
+    <button type="button" class="tl-fold" aria-expanded="true" aria-label="展开或收起该节点" hidden></button>
   </li>`;
   }).join('')}
 </ol>`;
@@ -168,6 +167,7 @@ export function masthead() {
       <div><b>7 分钟</b><span>索道上山</span></div>
       <div><b>160 元</b><span>通票 · 7 日</span></div>
     </div>
+    ${toolEntries()}
   </div>
 </header>`;
 }
@@ -177,7 +177,7 @@ export function routes(d) {
   const panels = d.routes.map((r, i) => `<div class="route" id="rp-${r.id}" role="tabpanel" aria-labelledby="rt-${r.id}"${i === 0 ? '' : ' hidden'}>
     <p class="route-sum">${r.summary}</p>
     ${r.warn ? `<p class="note route-warn">${r.warn}</p>` : ''}
-    ${timeline(r)}
+    ${timeline(r, d.iso)}
     <p class="route-foot">${r.foot}</p>
   </div>`).join('');
   return `<div class="seg" role="tablist" aria-label="1 月 2 日上午怎么走">${tabs}</div><div class="routes">${panels}</div>`;

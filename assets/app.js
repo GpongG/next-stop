@@ -211,3 +211,86 @@
   });
   render();
 })();
+
+/* 时间轴手风琴：默认只展开离当前时间最近的一个节点 */
+(function () {
+  var lists = Array.prototype.slice.call(document.querySelectorAll('.tl[data-date]'));
+  if (!lists.length) return;
+
+  function parse(dateStr, timeStr) {
+    var d = dateStr.split('-'), t = timeStr.split(':');
+    return new Date(+d[0], +d[1] - 1, +d[2], +t[0], +t[1], 0).getTime();
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  var models = lists.map(function (tl) {
+    tl.classList.add('snap');
+    var date = tl.getAttribute('data-date');
+    var rows = Array.prototype.slice.call(tl.querySelectorAll('li[data-time]')).map(function (el) {
+      return { el: el, t: parse(date, el.getAttribute('data-time')), btn: el.querySelector('.tl-fold') };
+    });
+    var nowLi = document.createElement('li');
+    nowLi.className = 'tl-now';
+    nowLi.setAttribute('aria-hidden', 'true');
+    rows.forEach(function (r) { r.btn.hidden = false; });
+    return { tl: tl, date: date, rows: rows, nowLi: nowLi, pick: null };
+  });
+
+  function nearest(m, t) {
+    var best = -1, bestD = Infinity;
+    m.rows.forEach(function (r, i) {
+      var d = Math.abs(r.t - t);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    return best;
+  }
+
+  function render(m, now) {
+    var t = now.getTime();
+    var open = m.pick === null ? nearest(m, t) : m.pick;
+    m.rows.forEach(function (r, i) {
+      var on = i === open;
+      r.el.classList.toggle('collapsed', !on);
+      r.btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+
+    /* 「现在」分隔线只在行程当天出现 */
+    var sameDay = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) === m.date;
+    if (sameDay) {
+      m.nowLi.textContent = '现在 · ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+      var idx = 0;
+      while (idx < m.rows.length && m.rows[idx].t <= t) idx++;
+      var anchor = m.rows[idx] ? m.rows[idx].el : null;
+      if (anchor) m.tl.insertBefore(m.nowLi, anchor);
+      else m.tl.appendChild(m.nowLi);
+    } else if (m.nowLi.parentNode) {
+      m.nowLi.parentNode.removeChild(m.nowLi);
+    }
+  }
+
+  models.forEach(function (m) {
+    m.tl.addEventListener('click', function (e) {
+      var li = e.target.closest ? e.target.closest('li[data-time]') : null;
+      if (!li || !m.tl.contains(li)) return;
+      if (e.target.closest('a')) return;
+      var idx = -1;
+      for (var i = 0; i < m.rows.length; i++) if (m.rows[i].el === li) idx = i;
+      if (idx < 0) return;
+      var isOpen = !li.classList.contains('collapsed');
+      /* 展开态只有头部或按钮可收起，点正文不误触 */
+      if (isOpen && !e.target.closest('.tl-head') && !e.target.closest('.tl-fold')) return;
+      m.pick = isOpen ? -1 : idx;
+      render(m, new Date());
+    });
+  });
+
+  function tick() {
+    var now = new Date();
+    models.forEach(function (m) { render(m, now); });
+  }
+  tick();
+  /* 首屏折叠不做动画：强制回流后再打开过渡 */
+  lists.forEach(function (tl) { void tl.offsetHeight; });
+  lists.forEach(function (tl) { tl.classList.remove('snap'); });
+  setInterval(tick, 60000);
+})();

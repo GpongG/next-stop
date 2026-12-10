@@ -45,6 +45,7 @@ export const DAYS = [
   {
     n: 1,
     file: 'day-1.html',
+    iso: '2027-01-01',
     date: '1 月 1 日',
     week: '周五',
     theme: '抵达 · 西线慢游',
@@ -66,6 +67,7 @@ export const DAYS = [
   {
     n: 2,
     file: 'day-2.html',
+    iso: '2027-01-02',
     date: '1 月 2 日',
     week: '周六',
     theme: '日出 · 返程',

@@ -27,7 +27,6 @@ const homeBody = `${masthead()}
 write('index.html', page({
   title: '庐山 · 元旦 2 天｜深圳出发行程总览',
   desc: '2026.12.31–2027.1.2 深圳往返庐山：两天行程、索道与封山备选、交通和预算，一页一页查。',
-  active: 'plan',
   body: homeBody,
   footer: true
 }));
@@ -52,7 +51,6 @@ function dayPage(d) {
   write(d.file, page({
     title: `第 ${d.n} 天 · ${d.date} ${d.theme.split(' · ')[0]}｜庐山元旦 2 天`,
     desc: d.lead.replace(/<[^>]+>/g, ''),
-    active: 'plan',
     body,
     back: 'index.html',
     backLabel: '返回行程总览',
@@ -77,7 +75,6 @@ const spotsBody = `<div class="wrap">
 write('spots.html', page({
   title: '景点索引 · 庐山元旦 2 天',
   desc: '这趟庐山会去的 8 个景点：含鄱口、五老峰、三叠泉、锦绣谷、花径、大天池、美庐、东林寺。',
-  active: 'plan',
   body: spotsBody,
   back: 'index.html',
   backLabel: '返回行程总览',
@@ -121,7 +118,6 @@ SPOTS.forEach((s, i) => {
   write(`spot-${s.slug}.html`, page({
     title: `${s.name} · 第 ${s.day} 天｜庐山元旦 2 天`,
     desc: s.lead,
-    active: 'plan',
     body,
     back: day.file,
     backLabel: `返回第 ${s.day} 天`,
@@ -180,7 +176,6 @@ const transportBody = `<div class="wrap">
 write('transport.html', page({
   title: '交通 · 深圳东到九江、索道与 17:19 返程｜庐山元旦 2 天',
   desc: '深圳东 19:58 到九江 07:24，九江站到索道下站方案，索道与观光车时间，1/2 17:19 庐山到光明城 22:03。',
-  active: 'transport',
   body: transportBody,
   back: 'index.html',
   backLabel: '返回行程总览',
@@ -236,7 +231,6 @@ write('backup.html', page({
   title: '应急 · 索道停运与五老峰三叠泉封闭｜庐山元旦 2 天',
   desc: '索道停运怎么上山、五老峰和三叠泉结冰封闭后的替代点位，以及 1/2 17:19 返程前的处置方案。',
 
-  active: 'backup',
   body: backupBody,
   back: 'index.html',
   backLabel: '返回行程总览',
@@ -326,7 +320,6 @@ const infoBody = `<div class="wrap">
 write('info.html', page({
   title: '实用 · 装备、预算与订票｜庐山元旦 2 天',
   desc: '2 人庐山元旦预算：门票、索道、观光车、住宿、餐饮可点选调整，冬季装备清单与订票步骤。',
-  active: 'info',
   body: infoBody,
   back: 'index.html',
   backLabel: '返回行程总览',
@@ -344,7 +337,6 @@ const notFound = `<div class="wrap">
 write('404.html', page({
   title: '页面不存在｜庐山元旦 2 天',
   desc: '页面不存在，回庐山元旦 2 天行程总览。',
-  active: 'plan',
   body: notFound,
   back: 'index.html',
   backLabel: '返回行程总览',
@@ -354,7 +346,7 @@ write('404.html', page({
 /* ---------------- Service Worker ---------------- */
 const CORE = ['./', ...written.map(f => './' + f), './assets/app.css', './assets/app.js', './apple-touch-icon.png'];
 const sw = `/* 庐山 · 元旦 2 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v15';
+const CACHE = 'lushan-v24';
 const CORE = ${JSON.stringify(CORE, null, 2)};
 
 self.addEventListener('install', (e) => {
