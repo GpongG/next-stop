@@ -11,6 +11,16 @@ export function mlink(text, key) {
   return `<a class="mlink" href="${amapUrl(m.q, m.city)}" target="_blank" rel="noopener" data-map data-q="${m.q}" data-city="${m.city}" data-name="${text}" aria-haspopup="dialog" aria-label="地图：${text}">${text}<span class="mi" aria-hidden="true">↗</span></a>`;
 }
 
+/* 文案里的 [[地名]] → 地图链接；地名需在 MAP 中 */
+export function linkify(text) {
+  return text.replace(/\[\[([^\]]+)\]\]/g, (m, name) => mlink(name, name));
+}
+
+/* 「A · B」标题逐段链接，keys 与段一一对应 */
+export function mlinkSegs(title, keys) {
+  return title.split(' · ').map((seg, i) => mlink(seg, keys[i] || seg)).join(' · ');
+}
+
 const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4"/></symbol>
 <symbol id="i-peak" viewBox="0 0 24 24"><path d="M2 20l6.5-11 4 6.5 2.5-4L22 20z"/><path d="M8.5 9l1.6 2.6"/></symbol>
@@ -105,14 +115,17 @@ export function dayCard(d) {
 }
 
 export function timeline(d) {
-  return `<ol class="tl">${d.items.map(it => `
+  return `<ol class="tl">${d.items.map(it => {
+    const title = it.maps ? mlinkSegs(it.title, it.maps) : it.map ? mlink(it.title, it.map) : it.title;
+    return `
   <li${it.hi ? ' class="hi"' : ''}>
     <time>${it.time}</time>
-    <span class="tt">${it.map ? mlink(it.title, it.map) : it.title}</span>
-    <p>${it.text}</p>
+    <span class="tt">${title}</span>
+    <p>${linkify(it.text)}</p>
     ${it.cost ? `<span class="cost">${it.cost}</span>` : ''}
     ${it.spot ? `<a class="go" href="spot-${it.spot}.html">看详情</a>` : ''}
-  </li>`).join('')}
+  </li>`;
+  }).join('')}
 </ol>`;
 }
 

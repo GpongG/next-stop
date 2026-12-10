@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { DAYS, SPOTS, TRIP, CHECKLIST } from './src/data.mjs';
-import { page, masthead, dayCard, timeline, spotRow, crumbs, checklist, routes, mlink } from './src/render.mjs';
+import { page, masthead, dayCard, timeline, spotRow, crumbs, checklist, routes, mlink, linkify, mlinkSegs } from './src/render.mjs';
 
 fs.rmSync('day-3.html', { force: true });
 const written = [];
@@ -92,7 +92,7 @@ SPOTS.forEach((s, i) => {
   ${crumbs([{ label: '行程', href: 'index.html' }, { label: `第 ${s.day} 天`, href: day.file }, { label: s.name }])}
   <div class="hero-line">
     <span class="eyebrow">第 ${s.day} 天 · ${s.where}</span>
-    <h1>${mlink(s.name, s.name.split(' · ')[0])}</h1>
+    <h1>${s.maps ? mlinkSegs(s.name, s.maps) : mlink(s.name, s.name.split(' · ')[0])}</h1>
     <p class="page-lead">${s.lead}</p>
     <div class="chips">${s.tags.map(t => `<span class="chip">${t}</span>`).join('')}</div>
   </div>
@@ -113,7 +113,7 @@ SPOTS.forEach((s, i) => {
   <div class="block"><h2 class="warn">冬季提醒</h2><p class="note">${s.winter}</p></div>
 
   <div class="block"><h2>关了去哪</h2>
-    ${s.alt.map(a => `<div class="alt-row"><b>${a.name}</b><span class="tag">替代</span><p>${a.text}</p></div>`).join('')}
+    ${s.alt.map(a => `<div class="alt-row"><b>${linkify(a.name)}</b><span class="tag">替代</span><p>${a.text}</p></div>`).join('')}
   </div>
 
 </div>`;
@@ -205,14 +205,14 @@ const backupBody = `<div class="wrap">
   <div class="sub-h">索道的三种状态</div>
   <div class="state"><span class="k ok">A</span><div><b>索道正常</b><p>按 Day 2 三条路线走，15:30 前到庐山站。元旦首日排队约 30 分钟，8:15 前到。</p></div></div>
   <div class="state"><span class="k warn">B</span><div><b>索道停 · 公路通</b><p>改北门或南门坐观光车，90 元含上下山，单程约 45 分钟。当天再提前 1 小时下山，13:00 前上观光车。</p></div></div>
-  <div class="state"><span class="k bad">C</span><div><b>索道停 · 公路管制</b><p>1/1 上不了山：先走山下线（${mlink('东林寺', '东林寺')} + 白鹿洞 + 秀峰），住九江或温泉镇。1/2 早上 7:30 若恢复，上山只走含鄱口 + 五老峰，14:00 前下山；仍不通就直接山下 → 庐山站。</p></div></div>
+  <div class="state"><span class="k bad">C</span><div><b>索道停 · 公路管制</b><p>1/1 上不了山：先走山下线（${mlink('东林寺', '东林寺')} + ${mlink('白鹿洞', '白鹿洞书院')} + ${mlink('秀峰', '秀峰')}），住九江或温泉镇。1/2 早上 7:30 若恢复，上山只走含鄱口 + 五老峰，14:00 前下山；仍不通就直接山下 → 庐山站。</p></div></div>
 
   <div class="sub-h">封了去哪</div>
-  <div class="alt-row"><b>${mlink('五老峰', '五老峰')}</b><span class="tag">封闭</span><p>植物园 1 小时 → 芦林湖 + 博物馆 1 小时 → 美庐 40 分钟，东线观光车一线串完。</p></div>
+  <div class="alt-row"><b>${mlink('五老峰', '五老峰')}</b><span class="tag">封闭</span><p>${mlink('植物园', '植物园')} 1 小时 → ${mlink('芦林湖', '芦林湖')} + ${mlink('博物馆', '博物馆')} 1 小时 → ${mlink('美庐', '美庐')} 40 分钟，东线观光车一线串完。</p></div>
   <div class="alt-row"><b>${mlink('三叠泉', '三叠泉')}</b><span class="tag">封闭</span><p>改 ${mlink('小天池', '小天池')} 看云海，或逛别墅群；返程日别再去温泉镇。</p></div>
-  <div class="alt-row"><b>${mlink('锦绣谷', '锦绣谷')}</b><span class="tag">结冰</span><p>改花径 + 如琴湖 + 美庐 + 会议旧址，全程平路，不爬台阶。</p></div>
-  <div class="alt-row"><b>${mlink('含鄱口', '含鄱口')}</b><span class="tag">路封</span><p>改街心公园或小天池看日出；东线早班车可能停驶。</p></div>
-  <div class="alt-row"><b>山下景区</b><span class="tag">关闭</span><p>东林寺通常不受影响；白鹿洞书院、秀峰以当天公告为准。</p></div>
+  <div class="alt-row"><b>${mlink('锦绣谷', '锦绣谷')}</b><span class="tag">结冰</span><p>改${mlink('花径', '花径')} + ${mlink('如琴湖', '如琴湖')} + ${mlink('美庐', '美庐')} + ${mlink('会议旧址', '会议旧址')}，全程平路，不爬台阶。</p></div>
+  <div class="alt-row"><b>${mlink('含鄱口', '含鄱口')}</b><span class="tag">路封</span><p>改${mlink('街心公园', '街心公园')}或${mlink('小天池', '小天池')}看日出；东线早班车可能停驶。</p></div>
+  <div class="alt-row"><b>山下景区</b><span class="tag">关闭</span><p>${mlink('东林寺', '东林寺')}通常不受影响；${mlink('白鹿洞书院', '白鹿洞书院')}、${mlink('秀峰', '秀峰')}以当天公告为准。</p></div>
 
   <div class="sub-h">已经在山上</div>
   <ul class="gl-list">
@@ -223,8 +223,8 @@ const backupBody = `<div class="wrap">
 
   <div class="sub-h">还在九江</div>
   <ul class="gl-list">
-    <li>1/1 先把行李寄存在九江站或索道下站，走山下线：${mlink('东林寺', '东林寺')}（免费）→ 白鹿洞书院（含通票）→ 秀峰。</li>
-    <li>1/2 7:30 索道若恢复，直接上山走含鄱口 + 五老峰，14:00 下山；不恢复就去庐山站。</li>
+    <li>1/1 先把行李寄存在九江站或索道下站，走山下线：${mlink('东林寺', '东林寺')}（免费）→ ${mlink('白鹿洞书院', '白鹿洞书院')}（含通票）→ ${mlink('秀峰', '秀峰')}。</li>
+    <li>1/2 7:30 索道若恢复，直接上山走${mlink('含鄱口', '含鄱口')} + ${mlink('五老峰', '五老峰')}，14:00 下山；不恢复就去庐山站。</li>
     <li>住宿改九江市区或温泉镇，别住山上等。</li>
   </ul>
 
@@ -354,7 +354,7 @@ write('404.html', page({
 /* ---------------- Service Worker ---------------- */
 const CORE = ['./', ...written.map(f => './' + f), './assets/app.css', './assets/app.js', './apple-touch-icon.png'];
 const sw = `/* 庐山 · 元旦 2 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v12';
+const CACHE = 'lushan-v13';
 const CORE = ${JSON.stringify(CORE, null, 2)};
 
 self.addEventListener('install', (e) => {

@@ -51,6 +51,7 @@ npm run serve          # http://localhost:8000
 | 地图搜索词与城市 | `src/data.mjs` 的 `MAP` |
 | 页面标题、导航、页脚 | `src/render.mjs` |
 | 单页正文（交通/应急/实用/首页） | `build.mjs` |
+| 正文里的地名链接 | 数据文案里写 `[[地名]]`（地名需在 `MAP` 中）；`build.mjs` 手写页直接用 `mlink()` |
 | 配色、字号、间距 | `assets/app.css` |
 | 路线切换、地图弹层、预算 | `assets/app.js` |
 
