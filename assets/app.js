@@ -374,3 +374,124 @@
   lists.forEach(function (tl) { tl.classList.remove('snap'); });
   setInterval(tick, 60000);
 })();
+
+/* 封面：首页和景点详情，点封面从相册选图，图片只存在本机 */
+(function () {
+  function encode(img, maxW, maxH, quality) {
+    var iw = img.naturalWidth || img.width;
+    var ih = img.naturalHeight || img.height;
+    var scale = Math.min(1, maxW / iw, maxH / ih);
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(iw * scale));
+    c.height = Math.max(1, Math.round(ih * scale));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', quality);
+  }
+  function save(key, src) {
+    try { localStorage.setItem(key, src); return true; } catch (e) { return false; }
+  }
+  function setup(opt) {
+    var host = opt.host, img = opt.img, key = opt.key, custom = false;
+    var upLabel = opt.label || '换封面';
+    var resetLabel = opt.resetLabel || '恢复默认';
+    var upAria = opt.aria || '从相册换封面';
+    var resetAria = opt.resetAria || '恢复默认封面';
+
+    var input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.className = 'sr';
+    input.tabIndex = -1;
+    input.setAttribute('aria-hidden', 'true');
+    host.appendChild(input);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = opt.btnClass;
+    btn.textContent = upLabel;
+    btn.setAttribute('aria-label', upAria);
+    opt.btnHost.appendChild(btn);
+
+    function setCustom(src) {
+      img.src = src;
+      img.hidden = false;
+      host.classList.add('has-cover');
+      custom = true;
+      btn.textContent = resetLabel;
+      btn.setAttribute('aria-label', resetAria);
+    }
+    function clearCustom() {
+      img.hidden = true;
+      img.removeAttribute('src');
+      host.classList.remove('has-cover');
+      custom = false;
+      btn.textContent = upLabel;
+      btn.setAttribute('aria-label', upAria);
+      try { localStorage.removeItem(key); } catch (e) {}
+    }
+    function handle(file) {
+      if (!file || (file.type && file.type.indexOf('image/') !== 0)) return;
+      var url;
+      try { url = URL.createObjectURL(file); } catch (e) { return; }
+      var im = new Image();
+      im.onload = function () {
+        var src = encode(im, opt.maxW, opt.maxH, 0.8);
+        if (src.length > 1600000) src = encode(im, Math.round(opt.maxW * .75), Math.round(opt.maxH * .75), 0.72);
+        /* 存不下就换更小一档；仍失败也先显示，本机额度恢复后再存 */
+        if (!save(key, src)) {
+          src = encode(im, Math.round(opt.maxW * .6), Math.round(opt.maxH * .6), 0.68);
+          save(key, src);
+        }
+        URL.revokeObjectURL(url);
+        setCustom(src);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); };
+      im.src = url;
+    }
+
+    input.addEventListener('change', function () {
+      handle(input.files && input.files[0]);
+      input.value = '';
+    });
+    btn.addEventListener('click', function () {
+      if (custom) clearCustom(); else input.click();
+    });
+    /* 整块封面都可点：链接、按钮等交互元素除外 */
+    host.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a,button,input,label,select,textarea')) return;
+      input.click();
+    });
+
+    var saved = '';
+    try { saved = localStorage.getItem(key) || ''; } catch (e) {}
+    if (saved.indexOf('data:image/') === 0) setCustom(saved);
+  }
+
+  var mast = document.querySelector('.masthead');
+  var mastImg = document.getElementById('coverPhoto');
+  if (mast && mastImg) {
+    setup({
+      host: mast, img: mastImg, btnHost: mast.querySelector('.mast-top'), btnClass: 'mast-cover',
+      key: 'lushan.trip.cover.v1', maxW: 1280, maxH: 1600
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.cover[data-cover]'), function (c) {
+    var im = c.querySelector('.cover-photo');
+    if (!im) return;
+    setup({
+      host: c, img: im, btnHost: c, btnClass: 'cover-btn',
+      key: 'lushan.trip.spotcover.v1.' + c.getAttribute('data-cover'), maxW: 1280, maxH: 900
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.shot[data-shot]'), function (sh) {
+    var im = sh.querySelector('.shot-photo');
+    if (!im) return;
+    setup({
+      host: sh, img: im, btnHost: sh, btnClass: 'shot-btn',
+      key: 'lushan.trip.shot.v1.' + sh.getAttribute('data-shot'), maxW: 640, maxH: 640,
+      label: '换图', resetLabel: '恢复', aria: '从相册换这张图', resetAria: '恢复默认图'
+    });
+  });
+})();

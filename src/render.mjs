@@ -155,7 +155,7 @@ export function masthead() {
     <path d="M0 236 L40 206 L78 224 L120 186 L165 214 L210 182 L258 210 L305 176 L352 206 L400 184 L445 212 L500 190 L500 380 L0 380Z" fill="url(#r1)" opacity=".92"/>
     <path d="M0 280 C45 262 85 278 128 266 C175 252 215 272 260 260 C305 248 345 268 390 256 C435 244 470 260 500 252 L500 380 L0 380Z" fill="url(#r2)"/>
     <path d="M0 334 C55 316 105 332 160 322 C220 310 270 328 330 318 C385 308 440 324 500 314 L500 380 L0 380Z" fill="url(#r3)"/>
-  </svg></div>
+  </svg><img class="mast-photo" id="coverPhoto" alt="" hidden></div>
   <div class="mast-inner">
     <div class="mast-top"><span>NEXT STOP</span></div>
     <p class="mast-kicker">深圳出发 · 元旦 2 天</p>
@@ -165,6 +165,58 @@ export function masthead() {
     ${toolEntries()}
   </div>
 </header>`;
+}
+
+const COVER_PALETTES = {
+  sun:    { sky: ['#1c130e', '#5a2f1d', '#d08048'], glow: '#ffd9a0', r: ['#7a4a30', '#4a2c1e', '#241511'] },
+  peak:   { sky: ['#0a1712', '#1e4234', '#6f9678'], glow: '#d8ecd0', r: ['#3f6650', '#2a4838', '#14261d'] },
+  water:  { sky: ['#0a1a1e', '#1c4650', '#6fa0a8'], glow: '#cfe8e4', r: ['#2f5a56', '#1e3d3a', '#0f2422'] },
+  gorge:  { sky: ['#0c1712', '#224536', '#7a9a72'], glow: '#d8e6c8', r: ['#3d5c44', '#27402f', '#13221a'] },
+  lake:   { sky: ['#0a1620', '#1e3d52', '#6e94a6'], glow: '#d6e4e6', r: ['#33566b', '#223c4d', '#11222e'] },
+  leaf:   { sky: ['#101b0f', '#2c4a24', '#8aa060'], glow: '#e6e2b8', r: ['#46603a', '#2e4227', '#172317'] },
+  house:  { sky: ['#17100a', '#4a3222', '#b58252'], glow: '#f4d6a2', r: ['#6b4a33', '#46301f', '#241811'] },
+  temple: { sky: ['#171106', '#4a3417', '#b98c48'], glow: '#ffe2a8', r: ['#77552c', '#4d371c', '#271b0d'] }
+};
+
+/* 景点封面明信片：按类型换色调，SVG 零请求；img 层留给访客相册图 */
+export function spotCover(s) {
+  const p = COVER_PALETTES[s.glyph] || COVER_PALETTES.peak;
+  return `<div class="cover" data-cover="${s.slug}">
+  <div class="cover-art" aria-hidden="true"><svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="csSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset=".48" stop-color="${p.sky[1]}"/><stop offset="1" stop-color="${p.sky[2]}"/></linearGradient>
+      <radialGradient id="csGlow"><stop offset="0" stop-color="${p.glow}" stop-opacity=".85"/><stop offset=".5" stop-color="${p.glow}" stop-opacity=".25"/><stop offset="1" stop-color="${p.glow}" stop-opacity="0"/></radialGradient>
+      <linearGradient id="csR1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.r[0]}"/><stop offset="1" stop-color="${p.r[1]}"/></linearGradient>
+      <linearGradient id="csR2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.r[1]}"/><stop offset="1" stop-color="${p.r[2]}"/></linearGradient>
+    </defs>
+    <rect width="640" height="320" fill="url(#csSky)"/>
+    <circle cx="520" cy="128" r="120" fill="url(#csGlow)"/>
+    <circle cx="520" cy="128" r="18" fill="${p.glow}" opacity=".9"/>
+    <path d="M0 198 L54 170 L104 188 L158 154 L214 180 L272 150 L334 176 L394 146 L454 174 L516 152 L572 178 L640 158 L640 320 L0 320Z" fill="url(#csR1)" opacity=".92"/>
+    <path d="M0 236 C58 220 110 236 168 224 C228 212 278 232 338 220 C396 210 446 228 506 216 C564 206 606 222 640 214 L640 320 L0 320Z" fill="url(#csR2)"/>
+    <path d="M0 282 C72 268 136 282 208 274 C284 264 348 280 424 270 C494 262 566 276 640 266 L640 320 L0 320Z" fill="${p.r[2]}"/>
+  </svg></div>
+  <img class="cover-photo" alt="" hidden>
+  <span class="cover-name">${s.name}</span>
+</div>`;
+}
+
+/* 拍照点缩略图：小尺寸 SVG 占位，选中色调；img 层留给访客相册图 */
+export function shotThumb(s, i) {
+  const p = COVER_PALETTES[s.glyph] || COVER_PALETTES.peak;
+  const id = `sh-${s.slug}-${i}`;
+  const sx = 62 + (i % 3) * 9;
+  const h = [34, 40, 30][i % 3];
+  return `<svg viewBox="0 0 96 72" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset=".55" stop-color="${p.sky[1]}"/><stop offset="1" stop-color="${p.sky[2]}"/></linearGradient>
+          <linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.r[0]}"/><stop offset="1" stop-color="${p.r[2]}"/></linearGradient>
+        </defs>
+        <rect width="96" height="72" fill="url(#${id}s)"/>
+        <circle cx="${sx}" cy="20" r="8" fill="${p.glow}" opacity=".85"/>
+        <path d="M0 ${h + 18} L18 ${h + 4} L34 ${h + 14} L52 ${h} L70 ${h + 12} L84 ${h + 6} L96 ${h + 14} L96 72 L0 72Z" fill="url(#${id}r)" opacity=".95"/>
+        <path d="M0 ${h + 30} C16 ${h + 24} 32 ${h + 32} 48 ${h + 26} C64 ${h + 22} 80 ${h + 30} 96 ${h + 26} L96 72 L0 72Z" fill="${p.r[2]}"/>
+      </svg>`;
 }
 
 export function routes(d) {

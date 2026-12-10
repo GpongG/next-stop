@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { DAYS, SPOTS, TRIP, CHECKLIST } from './src/data.mjs';
-import { page, masthead, dayCard, timeline, spotRow, crumbs, checklist, routes, mlink, linkify, mlinkSegs } from './src/render.mjs';
+import { page, masthead, dayCard, timeline, spotRow, crumbs, checklist, routes, mlink, linkify, mlinkSegs, spotCover, shotThumb } from './src/render.mjs';
 
 fs.rmSync('day-3.html', { force: true });
 fs.rmSync('transport.html', { force: true });
@@ -80,6 +80,7 @@ SPOTS.forEach((s, i) => {
   const next = SPOTS[i + 1];
   const body = `<div class="wrap">
   ${crumbs([{ label: '行程', href: 'index.html' }, { label: `第 ${s.day} 天`, href: day.file }, { label: s.name }])}
+  ${spotCover(s)}
   <div class="hero-line">
     <span class="eyebrow">第 ${s.day} 天 · ${s.where}</span>
     <h1>${s.maps ? mlinkSegs(s.name, s.maps) : mlink(s.name, s.name.split(' · ')[0])}</h1>
@@ -97,7 +98,13 @@ SPOTS.forEach((s, i) => {
   <div class="block"><h2>为什么去</h2>${s.why.map(p => `<p>${p}</p>`).join('')}</div>
 
   <div class="block"><h2>拍照取景点</h2>
-    <div class="line-list">${s.shots.map(([n, t]) => `<div class="line-row"><b>${n}</b><p class="small muted">${t}</p></div>`).join('')}</div>
+    <div class="line-list">${s.shots.map(([n, t], i) => `<div class="line-row shot-row">
+      <span class="shot" data-shot="${s.slug}-${i}">
+        <span class="shot-art" aria-hidden="true">${shotThumb(s, i)}</span>
+        <img class="shot-photo" alt="" hidden>
+      </span>
+      <span class="shot-txt"><b>${n}</b><p class="small muted">${t}</p></span>
+    </div>`).join('')}</div>
   </div>
 
   <div class="block"><h2>怎么到</h2>
@@ -271,7 +278,7 @@ write('404.html', page({
 /* ---------------- Service Worker ---------------- */
 const CORE = ['./', ...written.map(f => './' + f), './assets/app.css', './assets/app.js', './apple-touch-icon.png'];
 const sw = `/* 庐山 · 元旦 2 天 · 全量预缓存。改内容后把 CACHE 版本 +1 */
-const CACHE = 'lushan-v46';
+const CACHE = 'lushan-v49';
 const CORE = ${JSON.stringify(CORE, null, 2)};
 
 self.addEventListener('install', (e) => {
