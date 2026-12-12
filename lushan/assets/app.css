@@ -321,6 +321,8 @@ ul,ol{padding:0;list-style:none}
 .total .num b{font-weight:600}
 .total .pp{font-size:11.5px;color:#b9c9bf;margin-top:4px}
 .total .pp b{color:#f4efe2;font-size:15px;font-variant-numeric:tabular-nums}
+.total .left{font-size:11.5px;margin-top:6px;color:#9fd0b6;font-weight:600;font-variant-numeric:tabular-nums}
+.total .left.over{color:#f0b072}
 .total .lines{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(244,239,226,.14)}
 .total .lines div{display:flex;justify-content:space-between;font-size:11.5px;color:#9fb0a4}
 .total .lines b{color:#e8e2d2;font-weight:500;font-variant-numeric:tabular-nums}

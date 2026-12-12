@@ -241,7 +241,7 @@ export function createRenderer({ TRIP, MAP, SPOTS, DAYS, CHECKLIST }) {
     ${timeline(r, d.iso)}
     <p class="route-foot">${r.foot}</p>
   </div>`).join('');
-    return `<div class="seg" role="tablist" aria-label="${d.date}上午怎么走">${tabs}</div><div class="routes">${panels}</div>`;
+    return `<div class="seg" role="tablist" aria-label="选一条走法">${tabs}</div><div class="routes">${panels}</div>`;
   }
 
   function checklist() {
@@ -277,7 +277,13 @@ export function budgetTotals(B, st) {
   const each = {};
   let total = 0;
   B.items.forEach(it => {
-    each[it.id] = (it.kind === 'fixed' ? it.amount : st[it.id]) * mult(it.unit);
+    /* 选项可以各自带 unit：自驾按车、高铁按人，同一组里混着算 */
+    let unit = it.unit;
+    if (it.kind === 'option') {
+      const picked = it.items.find(o => o.value === st[it.id]) || it.items[0];
+      if (picked.unit) unit = picked.unit;
+    }
+    each[it.id] = (it.kind === 'fixed' ? it.amount : st[it.id]) * mult(unit);
     total += each[it.id];
   });
   return { each, total, per: Math.round(total / st.pax) };
@@ -286,6 +292,10 @@ export function budgetTotals(B, st) {
 export function budgetCalc(B) {
   const st = budgetDefaults(B);
   const t = budgetTotals(B, st);
+  const over = B.cap ? t.per - B.cap : 0;
+  const capLine = B.cap
+    ? `<p class="left${over > 0 ? ' over' : ''}" data-left>人均 ${B.cap} 上限 · ${over > 0 ? '超 ' + yuan(over) : '还剩 ' + yuan(-over)}</p>`
+    : '';
   const controls = B.items.map(it => {
     if (it.kind === 'slider') {
       return `<div class="calc-slide">
@@ -316,6 +326,7 @@ export function budgetCalc(B) {
     <p class="cap">${B.totalCap}</p>
     <p class="num"><span>¥</span><b data-out="total">${t.total.toLocaleString('zh-CN')}</b></p>
     <p class="pp">人均 <b data-out="per">${yuan(t.per)}</b></p>
+    ${capLine}
     <div class="lines">
       ${B.lines.map(l => `<div><span>${l.label}</span><b data-line="${l.sum.join('+')}">${yuan(l.sum.reduce((n, id) => n + t.each[id], 0))}</b></div>`).join('\n      ')}
     </div>

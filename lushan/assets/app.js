@@ -202,6 +202,7 @@ var GUIDE = document.documentElement.getAttribute('data-guide');
   var paxOut = calc.querySelector('[data-out="pax"]');
   var totalOut = calc.querySelector('[data-out="total"]');
   var perOut = calc.querySelector('[data-out="per"]');
+  var leftEl = calc.querySelector('[data-left]');
   var lines = slice('[data-line]').map(function (el) {
     return { ids: el.getAttribute('data-line').split('+'), out: el.querySelector('b') };
   });
@@ -214,10 +215,17 @@ var GUIDE = document.documentElement.getAttribute('data-guide');
     return 1;
   }
 
+  /* 选项可以各自带 unit：自驾按车、高铁按人 */
+  function unitOf(it) {
+    if (it.kind !== 'option') return it.unit;
+    var picked = it.items.filter(function (o) { return o.value === state[it.id]; })[0];
+    return (picked && picked.unit) || it.unit;
+  }
+
   function render() {
     var each = {}, total = 0;
     B.items.forEach(function (it) {
-      each[it.id] = (it.kind === 'fixed' ? it.amount : state[it.id]) * mult(it.unit);
+      each[it.id] = (it.kind === 'fixed' ? it.amount : state[it.id]) * mult(unitOf(it));
       total += each[it.id];
     });
     paxOut.textContent = state.pax;
@@ -229,7 +237,13 @@ var GUIDE = document.documentElement.getAttribute('data-guide');
       l.out.textContent = fmt(l.ids.reduce(function (n, id) { return n + each[id]; }, 0));
     });
     totalOut.textContent = total.toLocaleString('zh-CN');
-    perOut.textContent = fmt(Math.round(total / state.pax));
+    var per = Math.round(total / state.pax);
+    perOut.textContent = fmt(per);
+    if (leftEl) {
+      var over = per - B.cap;
+      leftEl.textContent = '人均 ' + B.cap + ' 上限 · ' + (over > 0 ? '超 ' + fmt(over) : '还剩 ' + fmt(-over));
+      leftEl.classList.toggle('over', over > 0);
+    }
     steps.forEach(function (b) {
       b.disabled = (b.dataset.step === '-1' && state.pax <= B.pax.min) || (b.dataset.step === '1' && state.pax >= B.pax.max);
     });
