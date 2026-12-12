@@ -1,13 +1,21 @@
 export const TRIP = {
+  slug: 'lushan',
   name: '庐山 · 元旦 2 天',
-  kicker: '深圳东 → 九江 → 牯岭',
+  place: '庐山',
+  kicker: '深圳出发 · 元旦 2 天',
   dates: '2026.12.31 — 2027.1.2',
-  out: { from: '深圳东', dep: '19:58', to: '九江', arr: '07:24', dur: '11 小时 26 分' },
-  back: { from: '庐山', dep: '17:19', to: '光明城', arr: '22:03', dur: '4 小时 44 分' },
-  sunrise: '07:11',
-  sunset: '17:28',
+  start: '2026-12-31',
+  stay: '山上住 1 晚',
+  quote: '不识庐山真面目，只缘身在此山中。',
+  summary: '2026.12.31–2027.1.2 深圳往返庐山：两天行程、索道与封山备选、交通和预算，一页一页查。',
+  city: '九江',
   phone: '400-900-6162',
-  updated: '2026 年 12 月'
+  phoneLabel: '景区咨询',
+  footNote: '票价、索道与封山状态以景区当天公告为准。',
+  updated: '2026 年 12 月',
+  toolSubs: { backup: '停运 · 封山' },
+  spotsLead: '每个点一页：怎么到、冬天什么状态、关了换哪。没列进来的，就是这趟不推荐去。',
+  spotsNote: '五老峰和三叠泉冬季可能因结冰临时封闭，出发前看 <a href="backup.html" style="color:inherit;text-decoration:underline">应急页</a> 的替代方案。'
 };
 
 /* 地点 → 地图搜索词与城市 */
@@ -44,7 +52,6 @@ export const MAP = {
 export const DAYS = [
   {
     n: 1,
-    file: 'day-1.html',
     iso: '2027-01-01',
     date: '1 月 1 日',
     week: '周五',
@@ -67,7 +74,6 @@ export const DAYS = [
   },
   {
     n: 2,
-    file: 'day-2.html',
     iso: '2027-01-02',
     date: '1 月 2 日',
     week: '周六',

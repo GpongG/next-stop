@@ -1,10 +1,10 @@
 {
-  "name": "lushan-new-year",
+  "name": "next-stop",
   "version": "1.0.0",
   "private": true,
-  "description": "庐山 · 元旦 2 天：多页移动端攻略",
+  "description": "Next Stop：多篇移动端攻略的静态构建",
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node src/build.mjs",
     "serve": "python3 -m http.server 8000"
   }
 }

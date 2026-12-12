@@ -1,8 +1,11 @@
+/* 攻略 slug 来自 <html data-guide>；localStorage 键按 slug 隔离，同源下多篇攻略互不覆盖 */
+var GUIDE = document.documentElement.getAttribute('data-guide');
+
 (function () {
   'use strict';
 
   /* 行前清单：localStorage 持久化 */
-  var KEY = 'lushan.trip.checklist.v1';
+  var KEY = GUIDE + '.trip.checklist.v1';
   var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-ck]'));
   if (boxes.length) {
     var saved = {};
@@ -161,107 +164,90 @@
   });
 })();
 
-/* 预算计算 */
+/* 预算计算：单价、范围、选项都来自页面内嵌的 #budgetCfg（构建时由 budget.mjs 渲染） */
 (function () {
   var calc = document.getElementById('budget');
-  if (!calc) return;
-  var KEY = 'lushan.trip.budget.v1';
+  var cfgEl = document.getElementById('budgetCfg');
+  if (!calc || !cfgEl) return;
+  var B;
+  try { B = JSON.parse(cfgEl.textContent); } catch (e) { return; }
+  var KEY = GUIDE + '.trip.budget.v1';
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
   function val(v, min, max, fallback) {
     v = Number(v);
     return isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : fallback;
   }
-  var pax = val(saved.pax, 1, 6, 2);
-  var transport = val(saved.transport, 0, 1000, 190);
-  if (transport !== 190 && transport !== 90) transport = 190;
-  var cable = val(saved.cable, 0, 1000, 0);
-  if (cable !== 0 && cable !== 80) cable = 0;
-  var hotelR = document.getElementById('hotelRange');
-  var goR = document.getElementById('goRange');
-  var backR = document.getElementById('backRange');
-  var paxOut = document.getElementById('paxOut');
-  var totalOut = document.getElementById('totalOut');
-  var perOut = document.getElementById('perOut');
-  var hotelOut = document.getElementById('hotelOut');
-  var goOut = document.getElementById('goOut');
-  var backOut = document.getElementById('backOut');
-  hotelR.value = val(saved.hotel, 50, 500, 200);
-  goR.value = val(saved.go, 0, 600, 300);
-  backR.value = val(saved.back, 0, 600, 300);
-  calc.querySelectorAll('.calc-opts').forEach(function (group) {
-    var g = group.dataset.group;
-    var v = g === 'transport' ? transport : g === 'cable' ? cable : null;
-    group.querySelectorAll('.opt').forEach(function (o) {
-      o.setAttribute('aria-pressed', Number(o.dataset.val) === v ? 'true' : 'false');
-    });
-  });
-  var bd = {
-    ticket: document.getElementById('bdTicket'),
-    travel: document.getElementById('bdTravel'),
-    transport: document.getElementById('bdTransport'),
-    cable: document.getElementById('bdCable'),
-    hotel: document.getElementById('bdHotel'),
-    meal: document.getElementById('bdMeal')
-  };
   var fmt = function (n) { return '¥' + n.toLocaleString('zh-CN'); };
-  function render() {
-    var hotel = Number(hotelR.value);
-    var travelUnit = Number(goR.value) + Number(backR.value);
-    var rooms = Math.ceil(pax / 2);
-    var ticket = 160 * pax;
-    var travel = travelUnit * pax;
-    var trans = transport * pax;
-    var cab = cable * pax;
-    var stay = rooms * hotel;
-    var meal = 100 * pax * 2;
-    var total = ticket + travel + trans + cab + stay + meal;
-    paxOut.textContent = pax;
-    hotelOut.textContent = fmt(hotel);
-    goOut.textContent = fmt(Number(goR.value));
-    backOut.textContent = fmt(Number(backR.value));
-    bd.ticket.textContent = fmt(ticket);
-    bd.travel.textContent = fmt(travel);
-    bd.transport.textContent = fmt(trans);
-    bd.cable.textContent = fmt(cab);
-    bd.hotel.textContent = fmt(stay);
-    bd.meal.textContent = fmt(meal);
-    totalOut.textContent = total.toLocaleString('zh-CN');
-    perOut.textContent = fmt(Math.round(total / pax));
-    calc.querySelectorAll('[data-step]').forEach(function (b) {
-      b.disabled = (b.dataset.step === '-1' && pax <= 1) || (b.dataset.step === '1' && pax >= 6);
-    });
-    try {
-      localStorage.setItem(KEY, JSON.stringify({
-        pax: pax,
-        hotel: Number(hotelR.value),
-        go: Number(goR.value),
-        back: Number(backR.value),
-        transport: transport,
-        cable: cable
-      }));
-    } catch (e) {}
+  var slice = function (sel) { return Array.prototype.slice.call(calc.querySelectorAll(sel)); };
+
+  var state = { pax: val(saved.pax, B.pax.min, B.pax.max, B.pax.def) };
+  var controls = B.items.map(function (it) {
+    if (it.kind === 'slider') {
+      var range = calc.querySelector('[data-range="' + it.id + '"]');
+      state[it.id] = val(saved[it.id], it.min, it.max, it.def);
+      range.value = state[it.id];
+      return { it: it, range: range, out: calc.querySelector('[data-out="' + it.id + '"]') };
+    }
+    if (it.kind === 'option') {
+      var opts = slice('[data-group="' + it.id + '"] .opt');
+      var allowed = it.items.map(function (o) { return o.value; });
+      var v = Number(saved[it.id]);
+      state[it.id] = allowed.indexOf(v) > -1 ? v : (it.items.filter(function (o) { return o.def; })[0] || it.items[0]).value;
+      return { it: it, opts: opts };
+    }
+    return { it: it };
+  });
+
+  var paxOut = calc.querySelector('[data-out="pax"]');
+  var totalOut = calc.querySelector('[data-out="total"]');
+  var perOut = calc.querySelector('[data-out="per"]');
+  var lines = slice('[data-line]').map(function (el) {
+    return { ids: el.getAttribute('data-line').split('+'), out: el.querySelector('b') };
+  });
+  var steps = slice('[data-step]');
+
+  function mult(unit) {
+    if (unit === 'pax') return state.pax;
+    if (unit === 'room-night') return Math.ceil(state.pax / B.roomPax) * B.nights;
+    if (unit === 'pax-day') return state.pax * B.days;
+    return 1;
   }
-  calc.querySelectorAll('[data-step]').forEach(function (b) {
+
+  function render() {
+    var each = {}, total = 0;
+    B.items.forEach(function (it) {
+      each[it.id] = (it.kind === 'fixed' ? it.amount : state[it.id]) * mult(it.unit);
+      total += each[it.id];
+    });
+    paxOut.textContent = state.pax;
+    controls.forEach(function (c) {
+      if (c.range) c.out.textContent = fmt(state[c.it.id]);
+      if (c.opts) c.opts.forEach(function (o) { o.setAttribute('aria-pressed', Number(o.dataset.val) === state[c.it.id] ? 'true' : 'false'); });
+    });
+    lines.forEach(function (l) {
+      l.out.textContent = fmt(l.ids.reduce(function (n, id) { return n + each[id]; }, 0));
+    });
+    totalOut.textContent = total.toLocaleString('zh-CN');
+    perOut.textContent = fmt(Math.round(total / state.pax));
+    steps.forEach(function (b) {
+      b.disabled = (b.dataset.step === '-1' && state.pax <= B.pax.min) || (b.dataset.step === '1' && state.pax >= B.pax.max);
+    });
+    var store = { pax: state.pax };
+    B.items.forEach(function (it) { if (it.kind !== 'fixed') store[it.id] = state[it.id]; });
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  steps.forEach(function (b) {
     b.addEventListener('click', function () {
-      pax = Math.min(6, Math.max(1, pax + Number(b.dataset.step)));
+      state.pax = Math.min(B.pax.max, Math.max(B.pax.min, state.pax + Number(b.dataset.step)));
       render();
     });
   });
-  [hotelR, goR, backR].forEach(function (r) {
-    r.addEventListener('input', render);
-  });
-  calc.querySelectorAll('.calc-opts').forEach(function (group) {
-    var opts = group.querySelectorAll('.opt');
-    opts.forEach(function (opt) {
-      opt.addEventListener('click', function () {
-        opts.forEach(function (o) { o.setAttribute('aria-pressed', o === opt ? 'true' : 'false'); });
-        var v = Number(opt.dataset.val);
-        var g = group.dataset.group;
-        if (g === 'transport') transport = v;
-        if (g === 'cable') cable = v;
-        render();
-      });
+  controls.forEach(function (c) {
+    if (c.range) c.range.addEventListener('input', function () { state[c.it.id] = Number(c.range.value); render(); });
+    if (c.opts) c.opts.forEach(function (o) {
+      o.addEventListener('click', function () { state[c.it.id] = Number(o.dataset.val); render(); });
     });
   });
   render();
@@ -477,8 +463,8 @@
   var mastImg = document.getElementById('coverPhoto');
   if (mast && mastImg) {
     setup({
-      host: mast, img: mastImg, btnHost: mast.querySelector('.mast-top'), btnClass: 'mast-cover',
-      key: 'lushan.trip.cover.v1', maxW: 1280, maxH: 1600
+      host: mast, img: mastImg, btnHost: mast.querySelector('.mast-actions'), btnClass: 'mast-cover',
+      key: GUIDE + '.trip.cover.v1', maxW: 1280, maxH: 1600
     });
   }
 
@@ -487,7 +473,7 @@
     if (!im) return;
     setup({
       host: c, img: im, btnHost: c, btnClass: 'cover-btn',
-      key: 'lushan.trip.spotcover.v1.' + c.getAttribute('data-cover'), maxW: 1280, maxH: 900
+      key: GUIDE + '.trip.spotcover.v1.' + c.getAttribute('data-cover'), maxW: 1280, maxH: 900
     });
   });
 
@@ -496,7 +482,7 @@
     if (!im) return;
     setup({
       host: sh, img: im, btnHost: sh, btnClass: 'shot-btn',
-      key: 'lushan.trip.shot.v1.' + sh.getAttribute('data-shot'), maxW: 640, maxH: 640,
+      key: GUIDE + '.trip.shot.v1.' + sh.getAttribute('data-shot'), maxW: 640, maxH: 640,
       label: '换图', resetLabel: '恢复', aria: '从相册换这张图', resetAria: '恢复默认图'
     });
   });
